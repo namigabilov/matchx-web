@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import TournamentAgreement from "./pages/TournamentAgreement";
 
 export default function App() {
   return (
@@ -13,10 +14,12 @@ export default function App() {
       <main className="main">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/mexfilik-siyaseti" element={<PrivacyPolicy />} />
-          <Route path="/sifre-unutdum" element={<ForgotPassword />} />
+          <Route path="/privarcy-policy" element={<PrivacyPolicy />} />
+          <Route path="/forgot-pass" element={<ForgotPassword />} />
           {/* "/reset" backend-in e-poçtla göndərdiyi keçidlə eynidir, dəyişmə */}
           <Route path="/reset" element={<ResetPassword />} />
+
+          <Route path="/tournamnet-agreement" element={<TournamentAgreement />} />
 
           {/* Yeni səhifə əlavə etmək üçün buraya bir <Route> sətri əlavə et. */}
         </Routes>
