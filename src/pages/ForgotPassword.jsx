@@ -89,8 +89,8 @@ export default function ForgotPassword() {
         </form>
 
         <div className="auth-back">
-          <Link to="/login">
-            ← Giriş səhifəsinə qayıt
+          <Link to="/">
+            ← Ana səhifəyə qayıt
           </Link>
         </div>
 

@@ -3,12 +3,15 @@
 Vite + React + React Router ile hazırlanmış küçük bir proje. 4 sayfa var:
 
 - `/` — Ana səhifə (bilgi amaçlı statik içerik)
-- `/mexfilik-siyaseti` — Məxfilik siyasəti (placeholder metin, gerçek hukuki metinle değiştirilmeli)
-- `/sifre-unutdum` — Şifremi unuttum formu → `POST /nam/Auth/ForgetPass`
+- `/privacy-policy` — Məxfilik siyasəti (placeholder metin, gerçek hukuki metinle değiştirilmeli)
+- `/forgot-pass` — Şifremi unuttum formu → `POST /nam/Auth/ForgetPass`
 - `/reset` — Yeni şifre belirleme → `POST /nam/Anonymous/UpdatePass`
   **Bu path'i değiştirme**: backend'in gönderdiği e-posta linki doğrudan
   `https://www.matchx.az/reset?token=...&id=...` şeklinde üretiliyor
   (bkz. `EFAuthDAL.ForgetPass`). Path değişirse mail linkleri kırılır.
+- `/tournament-agreement/:token` — yalnız həmin komanda nümayəndəsi üçün
+  yaradılan turnir sazişi linki. Məsələn:
+  `https://www.matchx.az/tournament-agreement/UNIQUE_TOKEN`
 
 ## Kurulum
 
@@ -27,6 +30,9 @@ Backend adresi kod içinde hiçbir yerde hardcode edilmedi. Tek kaynak:
 
 Backend URL'i değişirse (veya prod/staging farklıysa) sadece `.env`
 dosyasını değiştirmen yeterli; hiçbir component'e dokunmana gerek yok.
+Vercel deployunda isə eyni dəyəri **Project Settings → Environment
+Variables** bölməsində `VITE_API_BASE_URL` adı ilə əlavə et. Dəyişəni
+əlavə etdikdən və ya dəyişdirdikdən sonra yeni deploy lazımdır.
 Yeni bir endpoint kullanacaksan da onu `client.js` içine bir fonksiyon
 olarak ekle, component'lerin içine `fetch` yazma — böylece backend'in
 tuttuğu response şekli (`{ success, message, statusCode, ... }`) tek

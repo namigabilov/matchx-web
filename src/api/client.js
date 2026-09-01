@@ -1,15 +1,30 @@
 // Bütün backend çağırışları bu fayldan keçir.
 // Base URL .env-dən oxunur, kodun içində heç yerdə hardcode yoxdur —
 // backend adresi dəyişsə belə yalnız .env faylını yeniləmək kifayətdir.
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "");
 
 /**
  * MatchX backend-i "success/message/statusCode" şəklində IResult qaytarır.
  * Bu funksiya cavabı ortaq bir şəklə salır ki, komponentlərdə hər dəfə
  * fetch/response detallarıyla məşğul olmaq lazım gəlməsin.
  */
-async function callApi(path, { method = "POST", query = {} } = {}) {
-  const url = new URL(`${API_BASE_URL}${path}`);
+async function callApi(path, { method = "POST", query = {}, body: requestBody } = {}) {
+  if (!API_BASE_URL) {
+    return {
+      success: false,
+      message: "API ünvanı qurulmayıb. Zəhmət olmasa VITE_API_BASE_URL dəyişənini yoxlayın.",
+    };
+  }
+
+  let url;
+  try {
+    url = new URL(`${API_BASE_URL}${path}`);
+  } catch {
+    return {
+      success: false,
+      message: "API ünvanı düzgün qurulmayıb.",
+    };
+  }
   Object.entries(query).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") {
       url.searchParams.set(key, value);
@@ -18,7 +33,11 @@ async function callApi(path, { method = "POST", query = {} } = {}) {
 
   let response;
   try {
-    response = await fetch(url.toString(), { method });
+    response = await fetch(url.toString(), {
+      method,
+      headers: requestBody ? { "Content-Type": "application/json" } : undefined,
+      body: requestBody ? JSON.stringify(requestBody) : undefined,
+    });
   } catch {
     return {
       success: false,
@@ -53,5 +72,24 @@ export function requestPasswordReset(email) {
 export function confirmPasswordReset({ token, userId, newPass }) {
   return callApi("/nam/Anonymous/UpdatePass", {
     query: { token, userId, newPass },
+  });
+}
+
+// --- Turnir sazişi ---
+// Linkdəki token backend tərəfindən yoxlanılır. Backend cavab olaraq ən azı
+// { success, data: { tournamentName, agreementVersion, firstName, lastName,
+// teamName, phoneNumber, appUsername } } qaytarmalıdır.
+export function getTournamentAgreement(token) {
+  return callApi("/nam/TournamentAgreement", {
+    method: "GET",
+    query: { token },
+  });
+}
+
+// Backend tokeni yenidən yoxlamalı və hansı turnir/komandaya aid olduğunu
+// yalnız token əsasında müəyyən etməlidir.
+export function acceptTournamentAgreement(payload) {
+  return callApi("/nam/TournamentAgreement/Accept", {
+    body: payload,
   });
 }

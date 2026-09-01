@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-// import {
-//   getTournamentAgreement,
-//   acceptTournamentAgreement,
-// } from "../api/client";
+import { useParams } from "react-router-dom";
+import {
+  acceptTournamentAgreement,
+  getTournamentAgreement,
+} from "../api/client";
 
 const AGREEMENT_VERSION = "1.0";
 
@@ -215,13 +215,11 @@ const agreementSections = [
 ];
 
 export default function TournamentAgreement() {
-  const [searchParams] = useSearchParams();
-
-  const tournamentId = searchParams.get("tournamentId");
-  const teamId = searchParams.get("teamId");
+  const { token } = useParams();
 
   const [agreement, setAgreement] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [invalidLink, setInvalidLink] = useState(false);
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -236,77 +234,65 @@ export default function TournamentAgreement() {
   useEffect(() => {
     async function loadAgreement() {
       try {
-        /*
-         * Backend-dən real məlumatı burada al:
-         *
-         * const result = await getTournamentAgreement({
-         *   tournamentId,
-         *   teamId,
-         * });
-         *
-         * setAgreement(result);
-         * setFirstName(result.user.firstName);
-         * setLastName(result.user.lastName);
-         * setTeamName(result.team.name);
-         */
+        const result = await getTournamentAgreement(token);
 
-        // Demo
+        if (!result.success) {
+          throw new Error(result.message);
+        }
+
+        const data = result.data ?? result;
         setAgreement({
-          tournamentName: "MatchX Summer League",
-          version: AGREEMENT_VERSION,
+          tournamentName: data.tournamentName,
+          version: data.agreementVersion ?? AGREEMENT_VERSION,
         });
+        setFirstName(data.firstName ?? "");
+        setLastName(data.lastName ?? "");
+        setPhoneNumber(data.phoneNumber ?? "");
+        setTeamName(data.teamName ?? "");
+        setAppUsername(data.appUsername ?? "");
       } catch (error) {
+        setInvalidLink(true);
         setStatus({
           type: "error",
-          text: "Turnir məlumatlarını yükləmək mümkün olmadı.",
+          text:
+            error?.message ||
+            "Bu saziş linki etibarsızdır və ya istifadə müddəti bitib.",
         });
       } finally {
         setLoading(false);
       }
     }
 
-    if (tournamentId && teamId) {
+    if (token) {
       loadAgreement();
     } else {
+      setInvalidLink(true);
       setStatus({
-        type: "success",
-        text: "Məlumatları düzgün doldurduğunuzdan əmin olun.",
+        type: "error",
+        text: "Bu saziş linki etibarsızdır.",
       });
       setLoading(false);
     }
-  }, [tournamentId, teamId]);
+  }, [token]);
 
   async function handleAccept() {
-    // Frontend heç bir yoxlama aparmır — bütün validasiya (boş sahələr,
-    // komandanın mövcudluğu, istifadəçinin komandaya aidiyyəti və s.)
-    // backend tərəfindən həyata keçirilir. Frontend sadəcə daxil edilən
-    // məlumatları olduğu kimi göndərir.
     setSubmitting(true);
     setStatus(null);
 
     try {
-      const response = await fetch("/nam/tournament-agreement", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          tournamentId,
-          teamId,
-          teamName,
-          firstName,
-          lastName,
-          phoneNumber,
-          appUsername,
-          agreementVersion: AGREEMENT_VERSION,
-          accepted,
-        }),
+      const result = await acceptTournamentAgreement({
+        token,
+        teamName,
+        firstName,
+        lastName,
+        phoneNumber,
+        appUsername,
+        agreementVersion: agreement.version,
+        accepted,
       });
 
-      const result = await response.json().catch(() => null);
-
-      if (!response.ok) {
-        throw new Error(result?.message);
+      if (!result.success) {
+        throw new Error(result.message);
       }
 
       setStatus({
@@ -331,6 +317,19 @@ export default function TournamentAgreement() {
         <div className="agreement-loading">
           <div className="loading-spinner" />
           <p>Məlumatlar yüklənir...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (invalidLink) {
+    return (
+      <main className="agreement-page">
+        <div className="agreement-container">
+          <div className="agreement-alert error">
+            <span>!</span>
+            <p>{status?.text}</p>
+          </div>
         </div>
       </main>
     );
@@ -528,7 +527,7 @@ export default function TournamentAgreement() {
           <button
             className="agreement-submit"
             onClick={handleAccept}
-            disabled={submitting}
+            disabled={submitting || !accepted}
           >
             {submitting
               ? "Təsdiqlənir..."

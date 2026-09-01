@@ -15,7 +15,7 @@ export default function NavBar() {
           </li>
           <li>
             <NavLink
-              to="/sifre-unutdum"
+              to="/forgot-pass"
               className={({ isActive }) => (isActive ? "active" : "")}
             >
               Şifrəni unutdum
@@ -23,7 +23,7 @@ export default function NavBar() {
           </li>
           <li>
             <NavLink
-              to="/mexfilik-siyaseti"
+              to="/privacy-policy"
               className={({ isActive }) => (isActive ? "active" : "")}
             >
               Məxfilik siyasəti

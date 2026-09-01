@@ -93,7 +93,7 @@ export default function ResetPassword() {
             </div>
 
             <Link
-              to="/sifre-unutdum"
+              to="/forgot-pass"
               className="auth-button"
             >
               Yeni keçid tələb et
@@ -113,10 +113,10 @@ export default function ResetPassword() {
             </div>
 
             <Link
-              to="/login"
+              to="/"
               className="auth-button"
             >
-              Daxil ol
+              Ana səhifəyə qayıt
             </Link>
           </>
         ) : (
