@@ -75,6 +75,14 @@ export function confirmPasswordReset({ token, userId, newPass }) {
   });
 }
 
+// Backend route-u: nam/Anonymous/VerifyEmail
+// E-poçtdakı /verify?token=...&id=... keçidi açılan kimi çağırılır.
+export function verifyEmail({ token, id }) {
+  return callApi("/nam/Anonymous/VerifyEmail", {
+    query: { token, userId: id },
+  });
+}
+
 // --- Turnir sazişi ---
 // Linkdəki token backend tərəfindən yoxlanılır. Backend cavab olaraq ən azı
 // { success, data: { tournamentName, agreementVersion, firstName, lastName,

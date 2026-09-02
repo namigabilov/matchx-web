@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import VerifyEmail from "./pages/VerifyEmail";
 import TournamentAgreement from "./pages/TournamentAgreement";
 import NotFound from "./pages/NotFound";
 
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/forgot-pass" element={<ForgotPassword />} />
           {/* "/reset" backend-in e-poçtla göndərdiyi keçidlə eynidir, dəyişmə */}
           <Route path="/reset" element={<ResetPassword />} />
+          <Route path="/verify" element={<VerifyEmail />} />
 
           <Route
             path="/tournament-agreement/:token"

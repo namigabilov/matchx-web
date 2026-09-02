@@ -22,14 +22,14 @@ export default function Home() {
           </p>
 
           <div className="hero-actions">
-            <button className="btn btn-primary">
+            <a className="btn btn-primary" href="https://app.matchx.az">
               MatchX-ə qoşul
               <span>→</span>
-            </button>
+            </a>
 
-            <button className="btn btn-secondary">
+            <a className="btn btn-secondary" href="https://app.matchx.az">
               Turnirlərə bax
-            </button>
+            </a>
           </div>
 
           <div className="hero-stats">
@@ -221,12 +221,11 @@ export default function Home() {
           MatchX-də öz komandanı yarat və futbol macərana bu gün başla.
         </p>
 
-        <button className="btn btn-primary">
+        <a className="btn btn-primary" href="https://app.matchx.az">
           İndi başla
           <span>→</span>
-        </button>
+        </a>
       </section>
     </main>
   );
 }
-

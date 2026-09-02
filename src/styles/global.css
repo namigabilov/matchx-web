@@ -518,6 +518,41 @@ p {
   font-weight: 700;
 }
 
+.verify-state .success-icon,
+.verify-state .error-icon,
+.verify-spinner {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.verify-state .success-icon {
+  background: rgba(76, 175, 125, .12);
+  border: 1px solid rgba(76, 175, 125, .35);
+  color: #63c28f;
+}
+
+.error-icon {
+  background: rgba(217, 45, 53, .1);
+  border: 1px solid rgba(217, 45, 53, .25);
+  color: #e04a51;
+}
+
+.verify-spinner {
+  border: 3px solid #292929;
+  border-top-color: #d9b12d;
+  animation: verify-spin .75s linear infinite;
+}
+
+@keyframes verify-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* FOOTER */
 
 .auth-footer {
