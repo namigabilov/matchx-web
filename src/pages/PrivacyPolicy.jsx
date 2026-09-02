@@ -1,69 +1,15 @@
+import LegalDocumentLayout, {
+  LegalContact,
+  LegalList,
+  LegalSection,
+  LegalSubsection,
+} from "../components/LegalDocumentLayout";
+import { privacyPolicyDocument } from "../data/legalDocuments";
+
 export default function PrivacyPolicy() {
   return (
-    <main className="legal-page">
-      <div className="legal-container">
-
-        {/* HEADER */}
-        <section className="legal-hero">
-          <div className="legal-label">
-            <span />
-            Hüquqi sənəd
-          </div>
-
-          <h1>
-            Məxfilik
-            <br />
-            <span>siyasəti</span>
-          </h1>
-
-          <p>
-            MatchX istifadəçilərinin şəxsi məlumatlarının qorunmasına
-            və şəffaf şəkildə idarə edilməsinə önəm verir. Bu siyasət
-            platformadan istifadə etdiyiniz zaman hansı məlumatların
-            toplandığını, necə istifadə edildiyini və hansı hüquqlara
-            sahib olduğunuzu izah edir.
-          </p>
-
-          <div className="legal-meta">
-            <div>
-              <span>Son yenilənmə</span>
-              <strong>1 sentyabr 2026</strong>
-            </div>
-
-            <div>
-              <span>Sənəd</span>
-              <strong>Privacy Policy</strong>
-            </div>
-          </div>
-        </section>
-
-        {/* CONTENT */}
-        <div className="legal-layout">
-
-          {/* SIDEBAR */}
-          <aside className="legal-sidebar">
-            <span>Mündəricat</span>
-
-            <a href="#general">01 — Ümumi müddəalar</a>
-            <a href="#data">02 — Topladığımız məlumatlar</a>
-            <a href="#usage">03 — Məlumatlardan istifadə</a>
-            <a href="#sharing">04 — Məlumatların paylaşılması</a>
-            <a href="#storage">05 — Məlumatların saxlanılması</a>
-            <a href="#security">06 — Təhlükəsizlik</a>
-            <a href="#cookies">07 — Cookie və texniki məlumatlar</a>
-            <a href="#rights">08 — İstifadəçi hüquqları</a>
-            <a href="#children">09 — Yetkinlik yaşına çatmayanlar</a>
-            <a href="#changes">10 — Siyasət dəyişiklikləri</a>
-            <a href="#contact">11 — Əlaqə</a>
-          </aside>
-
-          {/* ARTICLE */}
-          <article className="legal-content">
-
-            <section id="general">
-              <div className="section-number">01</div>
-
-              <h2>Ümumi müddəalar</h2>
+    <LegalDocumentLayout document={privacyPolicyDocument}>
+            <LegalSection id="general" number="01" title="Ümumi müddəalar">
 
               <p>
                 MatchX komandaların, oyunçuların və turnir
@@ -84,12 +30,9 @@ export default function PrivacyPolicy() {
                 məlumat emalı qaydaları ilə tanış olduğunuzu təsdiq
                 edirsiniz.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="data">
-              <div className="section-number">02</div>
-
-              <h2>Topladığımız məlumatlar</h2>
+            <LegalSection id="data" number="02" title="Topladığımız məlumatlar">
 
               <p>
                 MatchX xidmətlərini təqdim etmək və platformanın
@@ -97,29 +40,29 @@ export default function PrivacyPolicy() {
                 məlumatlar toplaya bilər.
               </p>
 
-              <h3>Hesab məlumatları</h3>
+              <LegalSubsection>Hesab məlumatları</LegalSubsection>
 
-              <ul>
+              <LegalList>
                 <li>Ad və soyad</li>
                 <li>E-poçt ünvanı</li>
                 <li>Telefon nömrəsi</li>
                 <li>Profil şəkli</li>
                 <li>Hesab və giriş məlumatları</li>
                 <li>Dil və digər hesab seçimləri</li>
-              </ul>
+              </LegalList>
 
-              <h3>Komanda və oyun məlumatları</h3>
+              <LegalSubsection>Komanda və oyun məlumatları</LegalSubsection>
 
-              <ul>
+              <LegalList>
                 <li>Komandanın adı və məlumatları</li>
                 <li>Komanda üzvləri</li>
                 <li>Oyun və turnir məlumatları</li>
                 <li>Oyun nəticələri</li>
                 <li>Statistikalar</li>
                 <li>Reytinq və Elo göstəriciləri</li>
-              </ul>
+              </LegalList>
 
-              <h3>Platformada yaradılan məlumatlar</h3>
+              <LegalSubsection>Platformada yaradılan məlumatlar</LegalSubsection>
 
               <p>
                 Platformanın funksiyalarından istifadə etdiyiniz zaman
@@ -128,12 +71,9 @@ export default function PrivacyPolicy() {
                 mesajlar və bildirişlərlə əlaqəli məlumatlar sistemdə
                 emal oluna bilər.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="usage">
-              <div className="section-number">03</div>
-
-              <h2>Məlumatlardan necə istifadə edirik</h2>
+            <LegalSection id="usage" number="03" title="Məlumatlardan necə istifadə edirik">
 
               <p>
                 Topladığımız məlumatlardan əsas məqsəd MatchX
@@ -178,12 +118,9 @@ export default function PrivacyPolicy() {
                   </p>
                 </div>
               </div>
-            </section>
+            </LegalSection>
 
-            <section id="sharing">
-              <div className="section-number">04</div>
-
-              <h2>Məlumatların paylaşılması</h2>
+            <LegalSection id="sharing" number="04" title="Məlumatların paylaşılması">
 
               <p>
                 MatchX şəxsi məlumatlarınızı satmır və şəxsi məlumatlardan
@@ -208,12 +145,9 @@ export default function PrivacyPolicy() {
                 Qanunla tələb olunan hallarda məlumatlar səlahiyyətli
                 dövlət orqanlarına təqdim edilə bilər.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="storage">
-              <div className="section-number">05</div>
-
-              <h2>Məlumatların saxlanılması</h2>
+            <LegalSection id="storage" number="05" title="Məlumatların saxlanılması">
 
               <p>
                 Şəxsi məlumatlar yalnız onların toplanma məqsədlərini
@@ -229,12 +163,9 @@ export default function PrivacyPolicy() {
                 texniki səbəblərə görə müəyyən məlumatların daha uzun
                 müddət saxlanılması tələb oluna bilər.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="security">
-              <div className="section-number">06</div>
-
-              <h2>Təhlükəsizlik</h2>
+            <LegalSection id="security" number="06" title="Təhlükəsizlik">
 
               <p>
                 MatchX istifadəçi məlumatlarını qorumaq üçün müvafiq
@@ -242,24 +173,21 @@ export default function PrivacyPolicy() {
                 edir.
               </p>
 
-              <ul>
+              <LegalList>
                 <li>Hesab autentifikasiyası və giriş nəzarəti</li>
                 <li>Şifrə məlumatlarının təhlükəsiz şəkildə saxlanılması</li>
                 <li>Token əsaslı autentifikasiya mexanizmləri</li>
                 <li>Şübhəli girişlərin və sessiyaların idarə edilməsi</li>
                 <li>Server və məlumat bazası təhlükəsizliyi</li>
-              </ul>
+              </LegalList>
 
               <p>
                 Bununla belə, internet üzərindən məlumat ötürülməsinin
                 tamamilə risksiz olduğuna zəmanət vermək mümkün deyil.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="cookies">
-              <div className="section-number">07</div>
-
-              <h2>Cookie və texniki məlumatlar</h2>
+            <LegalSection id="cookies" number="07" title="Cookie və texniki məlumatlar">
 
               <p>
                 MatchX platformanın düzgün işləməsi, istifadəçi
@@ -279,37 +207,31 @@ export default function PrivacyPolicy() {
                 araşdırılması, performansın yaxşılaşdırılması və
                 xidmətin stabil işləməsi məqsədi ilə istifadə olunur.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="rights">
-              <div className="section-number">08</div>
-
-              <h2>İstifadəçi hüquqları</h2>
+            <LegalSection id="rights" number="08" title="İstifadəçi hüquqları">
 
               <p>
                 Tətbiq olunan qanunvericiliyə uyğun olaraq şəxsi
                 məlumatlarınızla bağlı müəyyən hüquqlara sahib ola bilərsiniz.
               </p>
 
-              <ul>
+              <LegalList>
                 <li>Məlumatlarınıza giriş tələb etmək</li>
                 <li>Səhv məlumatların düzəldilməsini tələb etmək</li>
                 <li>Məlumatların silinməsini tələb etmək</li>
                 <li>Məlumatların emalının məhdudlaşdırılmasını tələb etmək</li>
                 <li>Məlumatların emalına etiraz etmək</li>
                 <li>Hesabınızı bağlamaq və məlumatların silinməsini istəmək</li>
-              </ul>
+              </LegalList>
 
               <p>
                 Hüquqlarınızdan istifadə etmək üçün aşağıdakı əlaqə
                 vasitəsindən bizimlə əlaqə saxlaya bilərsiniz.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="children">
-              <div className="section-number">09</div>
-
-              <h2>Yetkinlik yaşına çatmayanlar</h2>
+            <LegalSection id="children" number="09" title="Yetkinlik yaşına çatmayanlar">
 
               <p>
                 MatchX xidmətləri tətbiq olunan qanunvericiliyin müəyyən
@@ -322,12 +244,9 @@ export default function PrivacyPolicy() {
                 tətbiq oluna bilər. Belə hallarda tələb olunan valideyn və
                 ya qanuni nümayəndə razılığı alınmalıdır.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="changes">
-              <div className="section-number">10</div>
-
-              <h2>Məxfilik siyasətində dəyişikliklər</h2>
+            <LegalSection id="changes" number="10" title="Məxfilik siyasətində dəyişikliklər">
 
               <p>
                 MatchX bu Məxfilik Siyasətini zaman-zaman yeniləyə bilər.
@@ -342,34 +261,17 @@ export default function PrivacyPolicy() {
                 qüvvəyə minir. Əhəmiyyətli dəyişikliklər olduqda
                 istifadəçilərə əlavə bildiriş göndərilə bilər.
               </p>
-            </section>
+            </LegalSection>
 
-            <section id="contact" className="contact-section">
-              <div className="section-number">11</div>
-
-              <h2>Əlaqə</h2>
+            <LegalSection id="contact" number="11" title="Əlaqə" className="contact-section">
 
               <p>
                 Məxfilik, şəxsi məlumatlarınız və ya bu siyasətlə bağlı
                 hər hansı sualınız varsa, bizimlə əlaqə saxlaya bilərsiniz.
               </p>
 
-              <a
-                className="contact-card"
-                href="mailto:support@matchx.az"
-              >
-                <div>
-                  <span>E-poçt</span>
-                  <strong>support@matchx.az</strong>
-                </div>
-
-                <span className="arrow">↗</span>
-              </a>
-            </section>
-
-          </article>
-        </div>
-      </div>
-    </main>
+              <LegalContact contact={privacyPolicyDocument.contact} />
+            </LegalSection>
+    </LegalDocumentLayout>
   );
 }

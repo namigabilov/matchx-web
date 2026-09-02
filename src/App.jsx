@@ -3,11 +3,20 @@ import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Legal from "./pages/Legal";
+import LegalPlaceholderPage from "./pages/LegalPlaceholderPage";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import VerifyEmail from "./pages/VerifyEmail";
 import TournamentAgreement from "./pages/TournamentAgreement";
 import NotFound from "./pages/NotFound";
+import {
+  advertisingTermsDocument,
+  cookiePolicyDocument,
+  organizerAgreementDocument,
+  tournamentRulesDocument,
+  userTermsDocument,
+} from "./data/legalDocuments";
 
 export default function App() {
   return (
@@ -17,6 +26,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/legal" element={<Legal />} />
+          <Route path="/legal/terms" element={<LegalPlaceholderPage document={userTermsDocument} />} />
+          <Route path="/legal/organizer-agreement" element={<LegalPlaceholderPage document={organizerAgreementDocument} />} />
+          <Route path="/legal/advertising-terms" element={<LegalPlaceholderPage document={advertisingTermsDocument} />} />
+          <Route path="/legal/cookie-policy" element={<LegalPlaceholderPage document={cookiePolicyDocument} />} />
+          <Route path="/legal/tournament-rules" element={<LegalPlaceholderPage document={tournamentRulesDocument} />} />
           <Route path="/forgot-pass" element={<ForgotPassword />} />
           {/* "/reset" backend-in e-poçtla göndərdiyi keçidlə eynidir, dəyişmə */}
           <Route path="/reset" element={<ResetPassword />} />
