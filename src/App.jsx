@@ -10,6 +10,8 @@ import ResetPassword from "./pages/ResetPassword";
 import VerifyEmail from "./pages/VerifyEmail";
 import TournamentAgreement from "./pages/TournamentAgreement";
 import NotFound from "./pages/NotFound";
+import PageMetadata from "./components/PageMetadata";
+import CookieConsentBanner from "./components/CookieConsentBanner";
 import {
   advertisingTermsDocument,
   cookiePolicyDocument,
@@ -21,6 +23,7 @@ import {
 export default function App() {
   return (
     <div className="page">
+      <PageMetadata />
       <NavBar />
       <main className="main">
         <Routes>
@@ -47,6 +50,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <CookieConsentBanner />
     </div>
   );
 }

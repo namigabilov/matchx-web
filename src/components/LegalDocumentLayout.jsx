@@ -1,40 +1,5 @@
-import { useEffect } from "react";
-
-export function LegalDocumentSeo({ title, description }) {
-  useEffect(() => {
-    const previousTitle = document.title;
-    const descriptionTag = document.querySelector('meta[name="description"]');
-    const previousDescription = descriptionTag?.content;
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
-    const createdCanonical = !canonicalTag;
-    const previousCanonical = canonicalTag?.href;
-
-    document.title = `${title} | MatchX`;
-
-    if (descriptionTag) {
-      descriptionTag.content = description;
-    }
-
-    if (!canonicalTag) {
-      canonicalTag = document.createElement("link");
-      canonicalTag.rel = "canonical";
-      document.head.appendChild(canonicalTag);
-    }
-    canonicalTag.href = `${window.location.origin}${window.location.pathname}`;
-
-    return () => {
-      document.title = previousTitle;
-      if (descriptionTag && previousDescription) {
-        descriptionTag.content = previousDescription;
-      }
-      if (createdCanonical) {
-        canonicalTag.remove();
-      } else if (previousCanonical) {
-        canonicalTag.href = previousCanonical;
-      }
-    };
-  }, [description, title]);
-
+export function LegalDocumentSeo() {
+  // Metadata is managed centrally so every route exposes the same share tags.
   return null;
 }
 
@@ -51,7 +16,7 @@ export function LegalDocumentHeader({ document }) {
         {document.heading?.[1] && <><br /><span>{document.heading[1]}</span></>}
       </h1>
 
-      <p>{document.description}</p>
+      <p className="legal-copy">{document.description}</p>
 
       <div className="legal-meta" aria-label="Sənəd məlumatları">
         <div className="legal-version">
