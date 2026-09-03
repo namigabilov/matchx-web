@@ -76,7 +76,8 @@ export function confirmPasswordReset({ token, userId, newPass }) {
 }
 
 // Backend route-u: nam/Anonymous/VerifyEmail
-// E-poçtdakı /verify?token=...&id=... keçidi açılan kimi çağırılır.
+// E-poçtdakı /verify?token=...&id=... səhifəsində istifadəçi hüquqi sənədləri
+// qəbul etdikdən sonra çağırılır.
 export function verifyEmail({ token, id }) {
   return callApi("/nam/Anonymous/VerifyEmail", {
     query: { token, userId: id },

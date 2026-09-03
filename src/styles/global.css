@@ -677,6 +677,29 @@ p {
   cursor: not-allowed;
 }
 
+.policy-acceptance {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 22px;
+  color: #b8b8b8;
+  font-size: 13px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.policy-acceptance input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  accent-color: #d9b12d;
+}
+
+.policy-acceptance a {
+  color: #d9b12d;
+}
+
 /* HINT */
 
 .password-hint {
