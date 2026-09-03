@@ -12,7 +12,7 @@ async function callApi(path, { method = "POST", query = {}, body: requestBody } 
   if (!API_BASE_URL) {
     return {
       success: false,
-      message: "API ünvanı qurulmayıb. Zəhmət olmasa VITE_API_BASE_URL dəyişənini yoxlayın.",
+      message: "API ünvanı qurulmayıb. Zəhmət olmasa dəyişəni yoxlayın.",
     };
   }
 
@@ -47,12 +47,12 @@ async function callApi(path, { method = "POST", query = {}, body: requestBody } 
 
   let body = null;
   try {
-    body = await response.json();
+    body = await response.json(); 
   } catch {
     // Backend boş və ya JSON olmayan cavab qaytarıb.
   }
 
-  if (!body) {
+  if (!body) { 
     return {
       success: response.ok,
       message: response.ok ? "Əməliyyat tamamlandı." : "Naməlum xəta baş verdi.",
@@ -99,5 +99,34 @@ export function getTournamentAgreement(token) {
 export function acceptTournamentAgreement(payload) {
   return callApi("/nam/TournamentAgreement/Accept", {
     body: payload,
+  });
+}
+
+// --- Ana səhifə ---
+// Bu enum backend-dəki AdImageSize enum-unun sıra dəyərlərini izləyir.
+// Home-da geniş, lakin məzmunu sıxışdırmayan 3:1 reklam sahəsi istifadə olunur.
+export const adImageSize = Object.freeze({
+  size1x1: 0,
+  size2x1: 1,
+  size3x1: 2,
+  size4x1: 3,
+});
+
+export function getTournaments() {
+  return callApi("/nam/Tournaments/GetAll", { method: "GET" });
+}
+
+export function getNextAd(imageSize = adImageSize.size3x1) {
+  return callApi("/nam/Ads/Next", {
+    method: "GET",
+    query: { imageSize },
+  });
+}
+
+// Endpoint adı backend-də bu şəkildə yazılıb; dəyişdirilməməlidir.
+export function subscribeToNewsletter(email) {
+  return callApi("/nam/Anonymous/Subcsribe", {
+    method: "GET",
+    query: { email },
   });
 }

@@ -1,15 +1,15 @@
 export const privacyPolicyDocument = {
-  title: "Privacy Policy",
+  title: "Məxfilik siyasəti",
   heading: ["Məxfilik", "siyasəti"],
   type: "privacy-policy",
-  documentType: "Privacy Policy",
+  documentType: "Məxfilik siyasəti",
   audience: "user",
   acceptance: { required: false },
   version: "1.0",
   effectiveDate: "1 sentyabr 2026",
   lastUpdated: "1 sentyabr 2026",
   description:
-    "MatchX istifadəçilərinin şəxsi məlumatlarının qorunmasına və şəffaf şəkildə idarə edilməsinə önəm verir. Bu siyasət platformadan istifadə etdiyiniz zaman hansı məlumatların toplandığını, necə istifadə edildiyini və hansı hüquqlara sahib olduğunuzu izah edir.",
+    "MatchX istifadəçilərinin şəxsi məlumatlarının hansı məqsədlərlə toplandığını, istifadə edildiyini, saxlanıldığını və qorunduğunu, istifadəçi hüquqlarını və məlumatların üçüncü tərəflərlə paylaşılması hallarını izah edən hüquqi sənəddir..",
   sections: [
     { id: "general", title: "Ümumi müddəalar" },
     { id: "data", title: "Topladığımız məlumatlar" },
@@ -25,7 +25,7 @@ export const privacyPolicyDocument = {
   ],
   contact: { email: "support@matchx.az" },
   path: "/privacy-policy",
-  hubDescription: "How MatchX handles personal data.",
+  hubDescription: "MatchX istifadəçilərinin şəxsi məlumatlarının hansı məqsədlərlə toplandığını, istifadə edildiyini, saxlanıldığını və qorunduğunu, istifadəçi hüquqlarını və məlumatların üçüncü tərəflərlə paylaşılması hallarını izah edən hüquqi sənəddir.",
   audienceLabel: "Everyone",
 };
 
@@ -63,27 +63,526 @@ function createPlaceholderDocument({
 }
 
 export const userTermsDocument = createPlaceholderDocument({
-  title: "User Terms",
+
+  title: "İstifadəçi Şərtləri",
+
   type: "user-terms",
+
   path: "/legal/terms",
+
   audience: "user",
-  audienceLabel: "Normal MatchX users",
-  description: "For normal MatchX users.",
+
+  audienceLabel: "MatchX istifadəçiləri",
+
+  description: "MatchX platformasından istifadə edən adi istifadəçilərin platformadan təhlükəsiz, qanuni və düzgün şəkildə istifadə etməsi üçün əsas qaydaları, istifadəçi hüquq və öhdəliklərini, hesab istifadəsini, platforma funksiyalarından yararlanma şərtlərini, istifadəçi məzmununun paylaşılmasını, ödənişli xidmətləri, turnir və komanda funksiyalarını, reklam və üçüncü tərəf xidmətlərindən istifadəni, məxfilik və əqli mülkiyyət məsələlərini, həmçinin qaydaların pozulması zamanı tətbiq edilə biləcək məhdudiyyətləri müəyyən edən hüquqi sənəddir. Bu Şərtlər MatchX-in veb-saytından, mobil tətbiqlərindən və digər təqdim etdiyi rəqəmsal xidmətlərdən istifadə edən bütün adi istifadəçilərə tətbiq olunur.",
+
   sectionTitles: [
+
     {
-      title: "Introduction",
+      title: "ÜMUMİ MÜDDƏALAR",
+
       subsections: [
-        { title: "Purpose", placeholder: "[EXAMPLE PLACEHOLDER CONTENT]" },
-        { title: "Scope", placeholder: "[EXAMPLE PLACEHOLDER CONTENT]" },
+
+        {
+          title: "Şərtlərin məqsədi",
+
+          placeholder: "Bu Şərtlərin məqsədi istifadəçilərin MatchX platformasından istifadə qaydalarını, hüquq və öhdəliklərini müəyyən etməkdir.\n\nBu Şərtlər hesab istifadəsi, platforma funksiyaları, istifadəçi davranışı, məzmun, ödənişlər, turnirlər, reklamlar və digər xidmətlərlə bağlı əsas qaydaları tənzimləyir."
+        },
+
+        {
+          title: "Tətbiq sahəsi",
+
+          placeholder: "Bu Şərtlər MatchX-in veb-saytından, mobil tətbiqlərindən və digər rəqəmsal xidmətlərindən istifadə edən bütün istifadəçilərə tətbiq edilir."
+        },
+
+        {
+          title: "Şərtlərin qəbulu",
+
+          placeholder: "MatchX-də hesab yaratmaqla, Platformadan istifadə etməklə və ya təqdim edilən xidmətlərdən yararlanmaqla istifadəçi bu Şərtləri oxuduğunu, başa düşdüyünü və qəbul etdiyini təsdiq edir."
+        },
+
+        {
+          title: "Digər sənədlər",
+
+          placeholder: "Bu Şərtlər MatchX-in Məxfilik Siyasəti, Cookie Siyasəti, Reklam Şərtləri və digər tətbiq olunan hüquqi sənədləri ilə birlikdə tətbiq edilir.\n\nKonkret məsələ ayrıca hüquqi sənədlə daha ətraflı tənzimləndikdə həmin sənədin müvafiq müddəaları tətbiq edilir."
+        }
+
+      ],
+    },
+
+    {
+      title: "MATCHX XİDMƏTLƏRİ",
+
+      subsections: [
+
+        {
+          title: "Platforma",
+
+          placeholder: "MatchX istifadəçilərə futbol və idmanla bağlı məlumat, komanda və oyunçu funksiyaları, turnirlər, sosial imkanlar, mesajlaşma və digər rəqəmsal xidmətlər təqdim edə bilər."
+        },
+
+        {
+          title: "Xidmətlərin dəyişdirilməsi",
+
+          placeholder: "MatchX Platformanın funksiyalarını, dizaynını, məzmununu və texniki imkanlarını dəyişdirmək, yeniləmək, məhdudlaşdırmaq və ya müəyyən funksiyaları dayandırmaq hüququna malikdir."
+        },
+
+        {
+          title: "Xidmətin dayandırılması",
+
+          placeholder: "Texniki xidmət, təhlükəsizlik, hüquqi öhdəliklər və ya digər əsaslarla MatchX Platformanın müəyyən hissəsini müvəqqəti və ya daimi olaraq dayandıra bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "İSTİFADƏÇİ HESABI",
+
+      subsections: [
+
+        {
+          title: "Hesab yaratma",
+
+          placeholder: "MatchX-in müəyyən funksiyalarından istifadə etmək üçün istifadəçinin hesab yaratması tələb oluna bilər.\n\nİstifadəçi qeydiyyat zamanı tələb olunan məlumatları düzgün və aktual təqdim etməlidir."
+        },
+
+        {
+          title: "Hesab təhlükəsizliyi",
+
+          placeholder: "İstifadəçi hesab məlumatlarının və giriş vasitələrinin məxfiliyini qorumağa və hesabından edilən fəaliyyətlərə görə məsuliyyət daşımağa borcludur."
+        },
+
+        {
+          title: "Hesab paylaşımı",
+
+          placeholder: "İstifadəçi öz hesabını başqa şəxslə paylaşmamalı və başqa şəxsin hesabından icazəsiz istifadə etməməlidir."
+        },
+
+        {
+          title: "Hesab məlumatları",
+
+          placeholder: "MatchX təhlükəsizlik, hüquqi və texniki səbəblərlə hesab məlumatlarının təsdiqlənməsini və ya yenilənməsini tələb edə bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "İSTİFADƏÇİ ÖHDƏLİKLƏRİ",
+
+      subsections: [
+
+        {
+          title: "Qanuni istifadə",
+
+          placeholder: "İstifadəçi MatchX-dən yalnız qanuni məqsədlərlə və bu Şərtlərə uyğun istifadə etməlidir."
+        },
+
+        {
+          title: "Düzgün məlumat",
+
+          placeholder: "İstifadəçi Platformada təqdim etdiyi məlumatların doğru, tam və yanıltıcı olmamasını təmin etməlidir."
+        },
+
+        {
+          title: "Digər istifadəçilər",
+
+          placeholder: "İstifadəçi digər şəxslərin hüquqlarına, şəxsi həyatına, təhlükəsizliyinə və qanuni maraqlarına hörmət etməlidir."
+        },
+
+        {
+          title: "Sui-istifadə",
+
+          placeholder: "İstifadəçi Platformanın funksiyalarından spam, manipulyasiya, dələduzluq, təqib və ya digər sui-istifadə məqsədləri ilə istifadə etməməlidir."
+        }
+
+      ],
+    },
+
+    {
+      title: "QADAĞAN EDİLMİŞ FƏALİYYƏTLƏR",
+
+      subsections: [
+
+        {
+          title: "Qanunsuz fəaliyyət",
+
+          placeholder: "MatchX qanunla qadağan edilmiş və ya qanunsuz fəaliyyətlərin həyata keçirilməsi üçün istifadə edilə bilməz."
+        },
+
+        {
+          title: "Saxta hesablar",
+
+          placeholder: "Başqa şəxsin adından saxta hesab yaratmaq, başqa şəxsi təqlid etmək və ya istifadəçiləri hesabın sahibi barədə yanıltmaq qadağandır."
+        },
+
+        {
+          title: "Manipulyasiya",
+
+          placeholder: "Platformanın statistikalarını, nəticələrini, reytinqlərini, səsvermələrini və digər məlumatlarını süni və ya icazəsiz yollarla manipulyasiya etmək qadağandır."
+        },
+
+        {
+          title: "Texniki müdaxilə",
+
+          placeholder: "Platformanın təhlükəsizliyini pozmaq, sistemlərə icazəsiz giriş əldə etmək, zərərli kod yerləşdirmək və ya xidmətlərin normal fəaliyyətinə mane olmaq qadağandır."
+        }
+
+      ],
+    },
+
+    {
+      title: "İSTİFADƏÇİ MƏZMUNU",
+
+      subsections: [
+
+        {
+          title: "Məzmunun paylaşılması",
+
+          placeholder: "İstifadəçi MatchX-də mətn, şəkil, video, şərh və digər məzmun yerləşdirə bilər.\n\nİstifadəçi paylaşdığı məzmunun qanuni olmasına və bu Şərtlərə uyğunluğuna görə məsuliyyət daşıyır."
+        },
+
+        {
+          title: "Hüquqlar",
+
+          placeholder: "İstifadəçi paylaşdığı məzmun üzərində zəruri hüquqlara malik olduğunu və həmin məzmunun üçüncü şəxslərin hüquqlarını pozmadığını təmin edir."
+        },
+
+        {
+          title: "MatchX-ə verilən hüquq",
+
+          placeholder: "İstifadəçi MatchX-ə təqdim etdiyi məzmunu Platformanın fəaliyyəti, nümayiş etdirilməsi, texniki emalı və xidmətlərin göstərilməsi məqsədilə istifadə etmək üçün qeyri-eksklüziv və qanunvericiliyin icazə verdiyi həddə istifadə hüququ verir."
+        },
+
+        {
+          title: "Məzmunun silinməsi",
+
+          placeholder: "MatchX bu Şərtlərə, qanunvericiliyə və ya Platformanın təhlükəsizlik tələblərinə uyğun olmayan məzmunu xəbərdarlıq etməklə və ya etmədən silə və ya məhdudlaşdıra bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "KOMANDA VƏ TURNİRLƏR",
+
+      subsections: [
+
+        {
+          title: "Komanda funksiyaları",
+
+          placeholder: "İstifadəçilər MatchX-də komanda yaratmaq, komandaya qoşulmaq və ya komanda ilə bağlı digər funksiyalardan istifadə edə bilərlər."
+        },
+
+        {
+          title: "Turnirlər",
+
+          placeholder: "Turnirlərdə iştirak edən istifadəçilər müvafiq turnir qaydalarına və təşkilatçı tərəfindən müəyyən edilmiş şərtlərə də əməl etməlidirlər."
+        },
+
+        {
+          title: "Təşkilatçı ilə münasibət",
+
+          placeholder: "MatchX platforma və texnoloji imkanlar təqdim edə bilər və ayrıca razılaşma olmadıqda turnirin təşkilatçısı, iştirakçılar arasındakı münasibətlərin tərəfi və ya iştirakçı ödənişlərinin avtomatik alıcısı hesab edilmir."
+        },
+
+        {
+          title: "Nəticələr",
+
+          placeholder: "Turnir nəticələri, oyun məlumatları və statistik göstəricilər istifadəçilər və ya təşkilatçılar tərəfindən təqdim edilən məlumatlara və MatchX-in texniki sistemlərinə əsaslana bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "ÖDƏNİŞLƏR",
+
+      subsections: [
+
+        {
+          title: "Ödənişli xidmətlər",
+
+          placeholder: "MatchX müəyyən funksiyaları, xidmətləri və ya digər imkanları ödənişli şəkildə təqdim edə bilər."
+        },
+
+        {
+          title: "Qiymətlər",
+
+          placeholder: "Ödənişli xidmətlərin qiyməti istifadəçiyə xidmətin alınmasından əvvəl və ya ödəniş mərhələsində təqdim edilir."
+        },
+
+        {
+          title: "Ödəniş",
+
+          placeholder: "İstifadəçi ödənişi MatchX tərəfindən təqdim edilən qanuni ödəniş vasitələri ilə həyata keçirir."
+        },
+
+        {
+          title: "Geri ödəniş",
+
+          placeholder: "Geri ödənişlərin mümkünlüyü konkret xidmətin xüsusiyyətindən, ödəniş şərtlərindən və tətbiq olunan qanunvericilikdən asılıdır."
+        }
+
+      ],
+    },
+
+    {
+      title: "REKLAM",
+
+      subsections: [
+
+        {
+          title: "Reklamların göstərilməsi",
+
+          placeholder: "MatchX Platformada istifadəçilərə reklam və sponsorlu məzmun göstərə bilər."
+        },
+
+        {
+          title: "Hədəflənmiş reklam",
+
+          placeholder: "Qanunvericiliyin icazə verdiyi hallarda reklamlar istifadəçinin regionu, maraqları, Platformadakı fəaliyyəti və digər qanuni parametrlər əsasında hədəflənə bilər."
+        },
+
+        {
+          title: "Reklamverənlə münasibət",
+
+          placeholder: "MatchX-də reklamın göstərilməsi reklam edilən məhsul və ya xidmətin MatchX tərəfindən təsdiqlənməsi, tövsiyə edilməsi və ya keyfiyyətinə zəmanət verilməsi anlamına gəlmir."
+        }
+
+      ],
+    },
+
+    {
+      title: "MƏXFİLİK",
+
+      subsections: [
+
+        {
+          title: "Şəxsi məlumatlar",
+
+          placeholder: "İstifadəçilərin şəxsi məlumatlarının toplanılması və işlənilməsi MatchX-in Məxfilik Siyasətinə və tətbiq olunan qanunvericiliyə uyğun həyata keçirilir."
+        },
+
+        {
+          title: "Cookie-lər",
+
+          placeholder: "Cookie və oxşar texnologiyaların istifadəsi ayrıca Cookie Siyasəti ilə tənzimlənir."
+        },
+
+        {
+          title: "İstifadəçi hüquqları",
+
+          placeholder: "İstifadəçi tətbiq olunan qanunvericiliyə uyğun olaraq şəxsi məlumatları ilə bağlı müvafiq hüquqlardan istifadə edə bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "ƏQLİ MÜLKİYYƏT",
+
+      subsections: [
+
+        {
+          title: "MatchX hüquqları",
+
+          placeholder: "MatchX-in adı, loqosu, dizaynı, proqram təminatı, interfeysi, verilənlər bazaları və Platformaya məxsus digər materiallar üzərində hüquqlar MatchX-ə və ya müvafiq hüquq sahiblərinə məxsusdur."
+        },
+
+        {
+          title: "İstifadə məhdudiyyəti",
+
+          placeholder: "İstifadəçi MatchX-in əqli mülkiyyət obyektlərini icazəsiz kopyalaya, dəyişdirə, yaya, sata və ya kommersiya məqsədilə istifadə edə bilməz."
+        }
+
+      ],
+    },
+
+    {
+      title: "ÜÇÜNCÜ TƏRƏF XİDMƏTLƏRİ",
+
+      subsections: [
+
+        {
+          title: "Xarici xidmətlər",
+
+          placeholder: "MatchX müəyyən funksiyalar üçün üçüncü tərəf xidmətlərindən istifadə edə və Platformada üçüncü tərəflərə məxsus keçidlər təqdim edə bilər."
+        },
+
+        {
+          title: "Üçüncü tərəfin məsuliyyəti",
+
+          placeholder: "Üçüncü tərəf xidmətlərinin məzmunu, fəaliyyəti və şərtləri həmin tərəflərin öz məsuliyyətindədir."
+        }
+
+      ],
+    },
+
+    {
+      title: "MODERASİYA VƏ MƏHDUDİYYƏTLƏR",
+
+      subsections: [
+
+        {
+          title: "Moderasiya",
+
+          placeholder: "MatchX Platformada yerləşdirilən məzmunu və istifadəçi fəaliyyətlərini bu Şərtlərə, qanunvericiliyə və təhlükəsizlik tələblərinə uyğun olaraq nəzərdən keçirə və moderasiya edə bilər."
+        },
+
+        {
+          title: "Məhdudiyyətlər",
+
+          placeholder: "Şərtlərin pozulması halında MatchX xəbərdarlıq etmək, məzmunu silmək, müəyyən funksiyaları məhdudlaşdırmaq və ya hesabı müvəqqəti və ya daimi dayandırmaq hüququna malikdir."
+        },
+
+        {
+          title: "Hüquqi bildirişlər",
+
+          placeholder: "Qanunvericiliyin tələb etdiyi hallarda MatchX hüquq pozuntuları ilə bağlı məlumatları səlahiyyətli dövlət orqanlarına və ya digər hüquq sahiblərinə təqdim edə bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "MƏSULİYYƏT",
+
+      subsections: [
+
+        {
+          title: "Platformanın fəaliyyəti",
+
+          placeholder: "MatchX Platformanın hər zaman fasiləsiz, təhlükəsiz və səhvsiz işləyəcəyinə zəmanət vermir."
+        },
+
+        {
+          title: "İstifadəçi fəaliyyəti",
+
+          placeholder: "İstifadəçi öz hesabı, Platformadakı fəaliyyəti və təqdim etdiyi məzmunla bağlı qanunvericiliyə və bu Şərtlərə uyğun məsuliyyət daşıyır."
+        },
+
+        {
+          title: "Üçüncü tərəflər",
+
+          placeholder: "MatchX istifadəçilər, təşkilatçılar, reklamverənlər və digər üçüncü şəxslər arasındakı münasibətlərdən irəli gələn öhdəliklərin tərəfi hesab edilmir, əgər ayrıca razılaşmada başqa hal nəzərdə tutulmayıbsa."
+        },
+
+        {
+          title: "Məsuliyyətin məhdudlaşdırılması",
+
+          placeholder: "Qanunvericiliyin icazə verdiyi maksimum həddə MatchX dolayı, təsadüfi və ya nəticə etibarilə yaranan zərərlərə görə məsuliyyət daşımır."
+        }
+
+      ],
+    },
+
+    {
+      title: "HESABIN DAYANDIRILMASI",
+
+      subsections: [
+
+        {
+          title: "İstifadəçi tərəfindən",
+
+          placeholder: "İstifadəçi istənilən vaxt hesabını bağlamaq və MatchX xidmətlərindən istifadəni dayandırmaq hüququna malikdir."
+        },
+
+        {
+          title: "MatchX tərəfindən",
+
+          placeholder: "MatchX bu Şərtlərin ciddi və ya təkrar pozulması, qanunsuz fəaliyyət, təhlükəsizlik riski və ya digər əsaslarla hesabı müvəqqəti və ya daimi məhdudlaşdıra və ya bağlaya bilər."
+        },
+
+        {
+          title: "Xitamdan sonra",
+
+          placeholder: "Hesabın bağlanması xitamdan əvvəl yaranmış hüquq və öhdəliklərə, qanuni saxlama tələblərinə və mahiyyətinə görə qüvvədə qalmalı olan müddəalara təsir etmir."
+        }
+
+      ],
+    },
+
+    {
+      title: "ŞƏRTLƏRİN DƏYİŞDİRİLMƏSİ",
+
+      subsections: [
+
+        {
+          title: "Yenilənmələr",
+
+          placeholder: "MatchX bu Şərtləri xidmətlərdə, qanunvericilikdə və ya Platformanın fəaliyyətində dəyişiklik olduqda yeniləyə bilər."
+        },
+
+        {
+          title: "Qüvvəyə minmə",
+
+          placeholder: "Yenilənmiş Şərtlər Platformada dərc edildiyi və ya istifadəçiyə bildirildiyi tarixdən etibarən tətbiq edilə bilər."
+        },
+
+        {
+          title: "İstifadənin davamı",
+
+          placeholder: "Dəyişikliklər qüvvəyə mindikdən sonra MatchX-dən istifadəni davam etdirmək yenilənmiş Şərtlərin qəbul edilməsi kimi qiymətləndirilə bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "TƏTBİQ OLUNAN HÜQUQ",
+
+      subsections: [
+
+        {
+          title: "Qanunvericilik",
+
+          placeholder: "Bu Şərtlərlə tənzimlənməyən məsələlər Azərbaycan Respublikasının tətbiq olunan qanunvericiliyinə uyğun həll edilir."
+        },
+
+        {
+          title: "Mübahisələr",
+
+          placeholder: "MatchX və istifadəçi arasında yaranan mübahisələrin mümkün olduğu halda danışıqlar yolu ilə həll edilməsi nəzərdə tutulur. Mübahisə həll edilmədikdə tətbiq olunan qanunvericiliyə uyğun hüquqi qaydalardan istifadə edilə bilər."
+        },
+
+        {
+          title: "Müddələrin etibarlılığı",
+
+          placeholder: "Bu Şərtlərin hər hansı müddəasının etibarsız hesab edilməsi digər müddəaların qüvvəsinə təsir etmir."
+        }
+
       ],
     },
     {
-      title: "Account and Registration",
-      placeholder: "hello",
+      title: "Əlaqə və kommunikasiya",
+      placeholder: "MatchX ilə Təşkilatçılar arasında bu Razılaşma, Platformadan istifadə, ödənişlər, texniki məsələlər və digər əlaqəli məsələlərlə bağlı rəsmi kommunikasiya MatchX tərəfindən müəyyən edilmiş rəsmi əlaqə kanalları vasitəsilə həyata keçirilir.\n\nE-poçt: support@matchx.az\n\nŞirkətin tam hüquqi adı: MATCHX MMC\n\nVÖEN: 1203772091\n\nHüquqi ünvan: Bakı şəhəri, Xəzər rayonu, Albalıllqı qısıbısi, 215-ci Buzovna döngəsi, ev 12\n\nRəsmi veb-sayt: matchx.az\n\nMatchX tərəfindən Platformada və ya rəsmi əlaqə kanallarında elan edilmiş digər əlaqə vasitələri də rəsmi kommunikasiya vasitəsi kimi müəyyən edilə bilər.",
+
     },
-    "Use of MatchX",
-    "User Responsibilities",
+
+    {
+      title: "YEKUN MÜDDƏALAR",
+
+      subsections: [
+
+        {
+          title: "Şərtlərin bütövlüyü",
+
+          placeholder: "Bu Şərtlər MatchX ilə istifadəçi arasındakı Platformadan istifadə münasibətlərinə dair əsas qaydaları təşkil edir və digər tətbiq olunan hüquqi sənədlərlə birlikdə şərh edilir."
+        },
+
+        {
+          title: "Qüvvədə qalma",
+
+          placeholder: "Mahiyyətinə görə hesabın bağlanmasından və ya xidmətlərin dayandırılmasından sonra qüvvədə qalmalı olan müddəalar müvafiq hallarda qüvvədə qalmağa davam edir."
+        }
+
+      ],
+    },
+
   ],
+
 });
 
 export const organizerAgreementDocument = createPlaceholderDocument({
@@ -235,7 +734,7 @@ export const organizerAgreementDocument = createPlaceholderDocument({
 });
 
 export const advertisingTermsDocument = createPlaceholderDocument({
-  title: "REKLAM ŞƏRTLƏRİ",
+  title: "Reklam Şərtləri",
   type: "advertising-terms",
   path: "/legal/advertising-terms",
   audience: "advertiser",
@@ -459,7 +958,7 @@ export const advertisingTermsDocument = createPlaceholderDocument({
 });
 
 export const cookiePolicyDocument = createPlaceholderDocument({
-  title: "MATCHX COOKIE SİYASƏTİ",
+  title: "MatchX Cookie Siyasəti",
   type: "cookie-policy",
   path: "/legal/cookie-policy",
   audience: "visitor",
@@ -631,21 +1130,307 @@ export const cookiePolicyDocument = createPlaceholderDocument({
 });
 
 export const tournamentRulesDocument = createPlaceholderDocument({
-  title: "Tournament Rules",
+
+  title: "Turnir qaydaları",
+
   type: "tournament-rules",
+
   path: "/legal/tournament-rules",
+
   audience: "participant",
-  audienceLabel: "Tournament participants",
-  description: "Rules applicable to tournament participation.",
+
+  audienceLabel: "Turnir iştirakçıları",
+
+  description: "MatchX platformasında keçirilən turnirlərdə iştirak edən şəxslərin riayət etməli olduğu qaydaları, iştirak şərtlərini, komanda və oyun tələblərini, oyun zamanı davranış prinsiplərini, nəticələrin müəyyən edilməsi qaydalarını, mübahisələrin həlli prosedurunu, qayda pozuntularına görə tətbiq edilə biləcək intizam tədbirlərini və diskvalifikasiya əsaslarını müəyyən edən hüquqi sənəddir. Bu Qaydalar turnir iştirakçılarının ədalətli, təhlükəsiz və nizamlı şəkildə iştirakını təmin etmək məqsədi daşıyır və müvafiq turnirin xüsusi qaydaları, təşkilatçı tərəfindən müəyyən edilmiş şərtlər və MatchX-in digər tətbiq olunan hüquqi sənədləri ilə birlikdə tətbiq edilir.",
+
   sectionTitles: [
-    "General Rules",
-    "Tournament Participation",
-    "Team Rules",
-    "Match Rules",
-    "Disputes",
-    "Penalties",
-    "Disqualification",
+
+    {
+      title: "ÜMUMİ QAYDALAR",
+
+      subsections: [
+
+        {
+          title: "Məqsəd",
+
+          placeholder: "Bu Qaydaların məqsədi MatchX platformasında keçirilən turnirlərdə iştirak qaydalarını müəyyən etmək, iştirakçılar arasında ədalətli rəqabəti təmin etmək və turnirlərin təhlükəsiz və nizamlı şəkildə keçirilməsinə şərait yaratmaqdır.\n\nBütün iştirakçılar turnirə qoşulmaqla bu Qaydaları, müvafiq turnirin xüsusi şərtlərini və MatchX-in tətbiq olunan digər hüquqi sənədlərini qəbul etmiş hesab olunurlar."
+        },
+
+        {
+          title: "Tətbiq sahəsi",
+
+          placeholder: "Bu Qaydalar MatchX platformasında keçirilən və ya MatchX vasitəsilə idarə olunan turnirlərdə iştirak edən bütün iştirakçılara, komanda üzvlərinə və müvafiq hallarda komanda kapitanlarına tətbiq edilir.\n\nKonkret turnir üçün əlavə və ya xüsusi qaydalar müəyyən edilərsə, həmin qaydalar yalnız müvafiq turnir çərçivəsində tətbiq edilir."
+        },
+
+        {
+          title: "Xüsusi qaydalar",
+
+          placeholder: "Hər bir turnirin formatı, iştirak şərtləri, oyun sistemi, tarixləri, mərhələləri, komanda sayı və digər xüsusiyyətləri ayrıca müəyyən edilə bilər.\n\nTurnir üçün xüsusi qaydalar bu ümumi Qaydaları tamamlayır və iştirakçıların həmin turnirə qoşulmazdan əvvəl onlarla tanış olması tələb olunur."
+        },
+
+        {
+          title: "Ədalətli oyun",
+
+          placeholder: "İştirakçılar bütün oyunlarda dürüstlük, idman prinsipləri və ədalətli rəqabət qaydalarına riayət etməlidirlər.\n\nAşağıdakı hallar yolverilməz hesab edilir:\n • Oyunun nəticəsini qəsdən dəyişdirmək və ya razılaşdırmaq;\n • Digər iştirakçıları aldatmaq və ya yanıltmaq;\n • Turnir sistemindən və ya texniki imkanlardan sui-istifadə etmək;\n • Saxta məlumat təqdim etmək;\n • Digər iştirakçıların turnirdə normal iştirakına mane olmaq."
+        }
+
+      ],
+    },
+
+    {
+      title: "TURNİRƏ İŞTİRAK",
+
+      subsections: [
+
+        {
+          title: "İştirak şərtləri",
+
+          placeholder: "Turnirdə iştirak üçün istifadəçidən MatchX hesabının olması, müəyyən yaş tələblərinə cavab verməsi, komandanın tərkibində olması və ya turnir üçün müəyyən edilmiş digər şərtləri yerinə yetirməsi tələb oluna bilər.\n\nİştirakçı qeydiyyat zamanı təqdim etdiyi məlumatların doğru və aktual olmasına görə məsuliyyət daşıyır."
+        },
+
+        {
+          title: "Qeydiyyat",
+
+          placeholder: "Turnirdə iştirak üçün qeydiyyat tələb olunduğu halda iştirakçı müəyyən edilmiş müddət ərzində qeydiyyatdan keçməlidir.\n\nYanlış, natamam və ya saxta məlumatlarla aparılmış qeydiyyat etibarsız hesab edilə və iştirak məhdudlaşdırıla bilər."
+        },
+
+        {
+          title: "İştirakın təsdiqi",
+
+          placeholder: "Turnirə qeydiyyatdan keçmək avtomatik olaraq iştirakın təsdiq edilməsi anlamına gəlməyə bilər. Təşkilatçı və ya MatchX tərəfindən müəyyən edilmiş təsdiq, yoxlama və uyğunluq prosedurları tətbiq edilə bilər."
+        },
+
+        {
+          title: "İştirakdan imtina",
+
+          placeholder: "İştirakçı turnir başlamazdan əvvəl iştirakdan imtina edə bilər, əgər müvafiq turnirin xüsusi qaydalarında başqa müddəa nəzərdə tutulmayıbsa.\n\nİştirakdan imtina ilə bağlı mümkün ödəniş və geri qaytarma məsələləri ayrıca tətbiq olunan ödəniş şərtlərinə və təşkilatçı ilə iştirakçı arasındakı münasibətə uyğun müəyyən edilir."
+        },
+
+        {
+          title: "İştirakçı məlumatları",
+
+          placeholder: "Turnirin təşkili və idarə olunması üçün iştirakçı haqqında ad, istifadəçi adı, komanda məlumatları, oyun statistikaları və digər zəruri məlumatlar istifadə edilə bilər.\n\nŞəxsi məlumatların toplanılması və işlənilməsi MatchX-in Məxfilik Siyasətinə və tətbiq olunan qanunvericiliyə uyğun həyata keçirilir."
+        }
+
+      ],
+    },
+
+    {
+      title: "KOMANDA QAYDALARI",
+
+      subsections: [
+
+        {
+          title: "Komanda tərkibi",
+
+          placeholder: "Komandaların minimum və maksimum oyunçu sayı, ehtiyat oyunçuların sayı və digər tərkib tələbləri konkret turnirin qaydaları ilə müəyyən edilə bilər.\n\nİştirakçı yalnız qaydalara uyğun şəkildə komandaya daxil edilə bilər."
+        },
+
+        {
+          title: "Komanda məlumatları",
+
+          placeholder: "Komanda adı, loqosu, oyunçu siyahısı və digər təqdim olunan məlumatlar doğru və qanuni olmalıdır.\n\nBaşqa komandanı, klub və ya şəxsi təqlid edən, hüquqları pozan və ya yanıltıcı məlumatların istifadəsinə yol verilmir."
+        },
+
+        {
+          title: "Oyunçu uyğunluğu",
+
+          placeholder: "Turnirin xüsusi qaydalarında oyunçuların yaşına, qeydiyyat statusuna, komanda mənsubiyyətinə və ya digər meyarlara dair tələblər müəyyən edilə bilər.\n\nUyğun olmayan oyunçunun oyunda iştirak etdiyinin müəyyən edilməsi nəticənin ləğvinə, oyunun texniki məğlubiyyətlə nəticələnməsinə və ya digər intizam tədbirlərinə səbəb ola bilər."
+        },
+
+        {
+          title: "Komanda kapitanı",
+
+          placeholder: "Komanda kapitanı və ya turnirdə komandanı təmsil edən şəxs komanda ilə bağlı kommunikasiya, oyun vaxtlarının koordinasiyası və təşkilati məsələlər üzrə əsas əlaqələndirici şəxs ola bilər.\n\nKapitanın müəyyən edilməsi komanda üzvlərinin fərdi məsuliyyətini aradan qaldırmır."
+        },
+
+        {
+          title: "Komanda dəyişiklikləri",
+
+          placeholder: "Turnirin xüsusi qaydalarında icazə verildiyi halda komanda tərkibində dəyişiklik edilə bilər.\n\nQeydiyyat müddəti bitdikdən və ya turnir başladıqdan sonra oyunçu dəyişiklikləri yalnız müvafiq qaydalarda icazə verildiyi hallarda həyata keçirilə bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "OYUN QAYDALARI",
+
+      subsections: [
+
+        {
+          title: "Oyun vaxtı",
+
+          placeholder: "Oyunların keçirilmə tarixi və saatı turnirin təqviminə uyğun müəyyən edilir.\n\nİştirakçılar müəyyən edilmiş oyun vaxtına hazır olmalı və oyunun başlanmasına mane ola biləcək səbəbləri vaxtında bildirməlidirlər."
+        },
+
+        {
+          title: "Oyunun başlanması",
+
+          placeholder: "Oyun yalnız turnir üçün müəyyən edilmiş qaydalara və texniki tələblərə uyğun şəkildə başladılmalıdır.\n\nTərəflər arasında ayrıca razılaşma yalnız turnirin qaydaları ilə ziddiyyət təşkil etmədiyi halda nəzərə alına bilər."
+        },
+
+        {
+          title: "Oyunun nəticəsi",
+
+          placeholder: "Oyunun nəticəsi MatchX sistemində, təşkilatçı tərəfindən və ya turnirin xüsusi qaydalarında müəyyən edilmiş digər üsulla qeydə alına bilər.\n\nNəticə ilə bağlı yanlış məlumatın qəsdən təqdim edilməsi və ya nəticənin saxtalaşdırılması qadağandır."
+        },
+
+        {
+          title: "Texniki problemlər",
+
+          placeholder: "Oyun zamanı internet bağlantısı, cihaz, platforma və ya digər texniki problem yarandıqda iştirakçı mümkün qədər tez komanda kapitanına, təşkilatçıya və ya müəyyən edilmiş MatchX dəstək kanalına məlumat verməlidir.\n\nTexniki problemin nəticəyə təsiri konkret vəziyyət və turnirin xüsusi qaydaları nəzərə alınmaqla qiymətləndirilir."
+        },
+
+        {
+          title: "İştirak etməmək",
+
+          placeholder: "Komandanın və ya iştirakçının müəyyən edilmiş oyun vaxtında oyuna hazır olmaması texniki məğlubiyyətə və ya digər nəticəyə səbəb ola bilər.\n\nGecikmə və iştirak etməmə ilə bağlı konkret müddətlər və nəticələr turnirin xüsusi qaydalarında müəyyən edilə bilər."
+        },
+
+        {
+          title: "Nəticələrin dəyişdirilməsi",
+
+          placeholder: "Aşkar texniki səhv, qayda pozuntusu, yanlış nəticə daxil edilməsi və ya digər əsaslı səbəb müəyyən edildikdə nəticə yenidən nəzərdən keçirilə bilər.\n\nNəticənin dəyişdirilməsi yalnız əsaslandırılmış hallarda və turnirin ədalətli keçirilməsini təmin etmək məqsədilə həyata keçirilir."
+        }
+
+      ],
+    },
+
+    {
+      title: "MÜBAHİSƏLƏR",
+
+      subsections: [
+
+        {
+          title: "Mübahisənin bildirilməsi",
+
+          placeholder: "İştirakçı oyun nəticəsi, qayda pozuntusu, oyunçu uyğunluğu və ya digər turnir məsələsi ilə bağlı etiraz etmək istəyirsə, müəyyən edilmiş müddət ərzində təşkilatçıya və ya turnir üçün nəzərdə tutulmuş rəsmi kanala müraciət etməlidir."
+        },
+
+        {
+          title: "Sübutlar",
+
+          placeholder: "Mübahisəyə baxılması zamanı ekran görüntüləri, video qeydləri, oyun məlumatları, MatchX sistemindəki məlumatlar və digər etibarlı sübutlar nəzərə alına bilər.\n\nİştirakçı təqdim etdiyi sübutların saxta və ya dəyişdirilmiş olmamasına görə məsuliyyət daşıyır."
+        },
+
+        {
+          title: "Qərar",
+
+          placeholder: "Mübahisə üzrə qərar turnirin qaydaları, mövcud sübutlar və oyunun faktiki halları əsasında qəbul edilir.\n\nTəşkilatçı tərəfindən qəbul edilən qərar, MatchX-in texniki və ya platforma səviyyəsində ayrıca səlahiyyəti olmadığı halda, turnirin təşkilati məsələləri üzrə tətbiq edilir."
+        },
+
+        {
+          title: "Müddətlər",
+
+          placeholder: "Etiraz və şikayətlər turnirin xüsusi qaydalarında müəyyən edilmiş müddət ərzində təqdim edilməlidir.\n\nMüəyyən edilmiş müddət keçdikdən sonra təqdim edilən müraciətlərə yalnız əsaslı səbəb olduqda baxıla bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "İNTİZAM TƏDBİRLƏRİ",
+
+      subsections: [
+
+        {
+          title: "Qayda pozuntusu",
+
+          placeholder: "Bu Qaydaların, turnirin xüsusi qaydalarının və ya MatchX-in tətbiq olunan istifadə qaydalarının pozulması intizam tədbirlərinin tətbiqinə səbəb ola bilər.\n\nTədbirin növü pozuntunun xarakteri, ağırlığı, təkrarlanması və turnirə təsiri nəzərə alınmaqla müəyyən edilə bilər."
+        },
+
+        {
+          title: "Tədbir növləri",
+
+          placeholder: "Pozuntuya uyğun olaraq aşağıdakı tədbirlərdən biri və ya bir neçəsi tətbiq edilə bilər:\n • Xəbərdarlıq;\n • Oyunun nəticəsinin dəyişdirilməsi və ya ləğvi;\n • Texniki məğlubiyyət;\n • Xal və ya digər turnir göstəricilərinin silinməsi;\n • Müvəqqəti iştirak məhdudiyyəti;\n • Turnirdən uzaqlaşdırılma;\n • MatchX hesabına və ya müəyyən funksiyalara məhdudiyyət tətbiq edilməsi."
+        },
+
+        {
+          title: "Təkrar pozuntu",
+
+          placeholder: "Eyni və ya oxşar qaydanın təkrar pozulması daha ciddi intizam tədbirinin tətbiqinə səbəb ola bilər.\n\nİştirakçının əvvəlki pozuntuları tədbir müəyyən edilərkən nəzərə alına bilər."
+        },
+
+        {
+          title: "Digər iştirakçılara təsir",
+
+          placeholder: "İştirakçının hərəkətləri digər komandaların və ya iştirakçıların hüquqlarına, oyunların ədalətli keçirilməsinə və ya turnirin bütövlüyünə ciddi təsir edərsə, daha sərt tədbirlər tətbiq edilə bilər."
+        }
+
+      ],
+    },
+
+    {
+      title: "DİSKVALİFİKASİYA",
+
+      subsections: [
+
+        {
+          title: "Diskvalifikasiya əsasları",
+
+          placeholder: "İştirakçı və ya komanda aşağıdakı hallarda turnirdən diskvalifikasiya edilə bilər:\n • Saxtakarlıq və ya nəticələrin manipulyasiyası;\n • Qadağan edilmiş texniki vasitələrdən istifadə;\n • Saxta məlumat və ya saxta hesabdan istifadə;\n • Uyğun olmayan oyunçunun iştirak etdirilməsi;\n • Oyun nəticəsinin əvvəlcədən razılaşdırılması;\n • Ciddi və ya təkrar qayda pozuntusu;\n • Turnirin təhlükəsizliyinə və ya ədalətli keçirilməsinə ciddi müdaxilə."
+        },
+
+        {
+          title: "Komandanın diskvalifikasiyası",
+
+          placeholder: "Komanda üzvlərindən birinin ciddi pozuntusu pozuntunun xarakterindən və komandanın həmin hərəkətdə iştirakından asılı olaraq bütün komandanın diskvalifikasiyasına səbəb ola bilər.\n\nKomandanın digər üzvlərinin pozuntudan xəbərsiz olması onların fərdi məsuliyyətinin qiymətləndirilməsinə təsir göstərə bilər."
+        },
+
+        {
+          title: "Diskvalifikasiyanın nəticələri",
+
+          placeholder: "Diskvalifikasiya halında iştirakçı və ya komanda turnirdə iştirak hüququnu itirə, əvvəlki nəticələri ləğv edilə və turnir cədvəlində müvafiq dəyişikliklər edilə bilər.\n\nDiskvalifikasiya digər hüquqi və ya intizam tədbirlərinin tətbiq edilməsinə mane olmur."
+        },
+
+        {
+          title: "Hesab məhdudiyyəti",
+
+          placeholder: "Ciddi pozuntu MatchX platformasının ümumi qaydalarını da pozduğu halda, diskvalifikasiya ilə yanaşı istifadəçinin MatchX hesabına və ya müəyyən platforma funksiyalarına ayrıca məhdudiyyət tətbiq edilə bilər.\n\nBelə məhdudiyyətlər MatchX-in İstifadəçi Şərtlərinə və digər tətbiq olunan hüquqi sənədlərə uyğun həyata keçirilir."
+        }
+
+      ],
+    },
+    {
+      title: "Əlaqə və kommunikasiya",
+      placeholder: "MatchX ilə Təşkilatçılar arasında bu Razılaşma, Platformadan istifadə, ödənişlər, texniki məsələlər və digər əlaqəli məsələlərlə bağlı rəsmi kommunikasiya MatchX tərəfindən müəyyən edilmiş rəsmi əlaqə kanalları vasitəsilə həyata keçirilir.\n\nE-poçt: support@matchx.az\n\nŞirkətin tam hüquqi adı: MATCHX MMC\n\nVÖEN: 1203772091\n\nHüquqi ünvan: Bakı şəhəri, Xəzər rayonu, Albalıllqı qısıbısi, 215-ci Buzovna döngəsi, ev 12\n\nRəsmi veb-sayt: matchx.az\n\nMatchX tərəfindən Platformada və ya rəsmi əlaqə kanallarında elan edilmiş digər əlaqə vasitələri də rəsmi kommunikasiya vasitəsi kimi müəyyən edilə bilər.",
+
+    },
+    {
+      title: "YEKUN MÜDDƏALAR",
+
+      subsections: [
+
+        {
+          title: "Qaydaların dəyişdirilməsi",
+
+          placeholder: "MatchX və ya müvafiq hallarda turnirin təşkilatçısı turnirin formatında, texniki xüsusiyyətlərində və ya qaydalarında zəruri dəyişikliklər edə bilər.\n\nƏhəmiyyətli dəyişikliklər mümkün olduğu halda iştirakçılara əvvəlcədən bildirilməlidir."
+        },
+
+        {
+          title: "Digər sənədlər",
+
+          placeholder: "Bu Qaydalar MatchX-in İstifadəçi Şərtləri, Məxfilik Siyasəti, Cookie Siyasəti, Təşkilatçı Razılaşması və digər tətbiq olunan hüquqi sənədlərlə birlikdə tətbiq edilir.\n\nŞəxsi məlumatların işlənilməsi məsələlərində Məxfilik Siyasəti, cookie və oxşar texnologiyalarla bağlı məsələlərdə Cookie Siyasəti, reklam fəaliyyəti ilə bağlı məsələlərdə isə Reklam Şərtləri tətbiq edilir."
+        },
+
+        {
+          title: "Qüvvədə qalma",
+
+          placeholder: "Turnirdə iştirakın başa çatması və ya iştirakçının turnirdən uzaqlaşdırılması bu Qaydaların mahiyyətinə görə sonradan da tətbiq edilməli olan müddəalarının qüvvəsinə təsir etmir."
+        },
+
+        {
+          title: "Qəbul",
+
+          placeholder: "İştirakçı turnirə qeydiyyatdan keçməklə və ya turnirdə iştirak etməklə bu Qaydaları oxuduğunu, başa düşdüyünü və onlara riayət etməyi qəbul etdiyini təsdiq edir."
+        }
+
+      ],
+    },
+
   ],
+
 });
 
 export const legalDocumentRegistry = [
@@ -656,7 +1441,7 @@ export const legalDocumentRegistry = [
   cookiePolicyDocument,
   tournamentRulesDocument,
   // These remain planned only; no routes are exposed until their content is ready.
-  { title: "Payment Policy", type: "payment-policy", audience: "user" },
-  { title: "Refund & Cancellation Policy", type: "refund-policy", audience: "user" },
+  { title: "Ödəniş siyasəti", type: "payment-policy", audience: "user" },
+  { title: "Geri ödəniş və ləğvetmə siyasəti", type: "refund-policy", audience: "user" },
 ];
 //\n • 

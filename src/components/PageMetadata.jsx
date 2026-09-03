@@ -3,8 +3,8 @@ import { useLocation } from "react-router-dom";
 import { legalDocumentRegistry } from "../data/legalDocuments";
 
 const defaultMeta = {
-  title: "MatchX",
-  description: "MatchX — komandalar, turnirlər və oyunlar üçün futbol platforması.",
+  title: "Futbolun rəqəmsal meydanı",
+  description: "MatchX — komandaları, turnirləri, oyunları və futbol icmasını birləşdirən rəqəmsal futbol platforması.",
 };
 
 const routeMeta = {

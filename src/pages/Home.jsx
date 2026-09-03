@@ -1,231 +1,123 @@
-export default function Home() {
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { getNextAd, getTournaments, subscribeToNewsletter } from "../api/client";
+
+const appUrl = "https://app.matchx.az";
+const imageFields = ["imageUrl", "image", "url", "path", "fileUrl"];
+
+function getImage(item, fields = imageFields) {
+  return fields.map((field) => item?.[field]).find((value) => typeof value === "string" && value.trim()) || "";
+}
+
+function formatMoney(value) {
+  if (value === null || value === undefined || value === "") return "Məlumat yoxdur";
+  const number = Number(value);
+  return Number.isFinite(number) ? `${new Intl.NumberFormat("az-AZ").format(number)} ₼` : String(value);
+}
+
+function ImageFallback({ className, label }) {
+  return <div className={className} role="img" aria-label={label}>MX</div>;
+}
+
+function TournamentCard({ tournament }) {
+  const [bannerFailed, setBannerFailed] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
+  const banner = getImage(tournament, ["banner", "bannerUrl", "coverImage", "imageUrl"]);
+  const logo = getImage(tournament, ["logo", "logoUrl", "logoImage"]);
+  const registered = Number(tournament.registered) || 0;
+  const maxTeams = Number(tournament.maxTeamCount) || 0;
+  const percentage = maxTeams ? Math.min(100, Math.round((registered / maxTeams) * 100)) : 0;
+  const title = tournament.title || tournament.name || "Turnir";
+  const href = `/tournaments/${tournament.seoUrl}`;
+
   return (
-    <main className="home">
-      {/* HERO */}
-      <section className="hero">
-        <div className="hero-content">
-          <div className="badge">
-            <span className="badge-dot" />
-            Futbolun rəqəmsal platforması
-          </div>
-
-          <h1>
-            Komandanı qur.
-            <br />
-            <span>Turnirini qazan.</span>
-          </h1>
-
-          <p className="hero-description">
-            MatchX komandaları, oyunları və turnirləri bir platformada
-            birləşdirir. Oyunlarını idarə et, nəticələrini izlə və
-            reytinqində yüksəl.
-          </p>
-
-          <div className="hero-actions">
-            <a className="btn btn-primary" href="https://app.matchx.az">
-              MatchX-ə qoşul
-              <span>→</span>
-            </a>
-
-            <a className="btn btn-secondary" href="https://app.matchx.az">
-              Turnirlərə bax
-            </a>
-          </div>
-
-          <div className="hero-stats">
-            <div>
-              <strong>100+</strong>
-              <span>Komanda</span>
-            </div>
-
-            <div>
-              <strong>500+</strong>
-              <span>Oyun</span>
-            </div>
-
-            <div>
-              <strong>5+</strong>
-              <span>Turnir</span>
-            </div>
-          </div>
+    <article className="mx-tournament-card">
+      <Link className="mx-tournament-visual" to={href} aria-label={`${title} turnirinə bax`}>
+        {banner && !bannerFailed ? <img src={banner} alt={`${title} banneri`} onError={() => setBannerFailed(true)} /> : <ImageFallback className="mx-tournament-banner-fallback" label={`${title} banneri mövcud deyil`} />}
+        <span className="mx-stage">{tournament.stage || tournament.status || "Turnir"}</span>
+        <span className="mx-tournament-logo">
+          {logo && !logoFailed ? <img src={logo} alt={`${title} loqosu`} onError={() => setLogoFailed(true)} /> : <span aria-hidden="true">⚽</span>}
+        </span>
+      </Link>
+      <div className="mx-tournament-body">
+        <h3><Link to={href}>{title}</Link></h3>
+        <div className="mx-registration">
+          <div><span>Qeydiyyat</span><strong>{maxTeams ? `${registered}/${maxTeams} komanda` : `${registered} komanda`}</strong></div>
+          <div className="mx-progress" aria-label={`Qeydiyyat ${percentage}% doludur`}><span style={{ width: `${percentage}%` }} /></div>
         </div>
-
-        <div className="hero-visual">
-          <div className="football-glow" />
-
-          <div className="score-card">
-            <div className="score-header">
-              <span>PREMIER LEAGUE</span>
-              <span className="live">● LIVE</span>
-            </div>
-
-            <div className="teams">
-              <div className="team">
-                <div className="team-logo">M</div>
-                <span>Faventia FC</span>
-              </div>
-
-              <div className="score">
-                <strong>3</strong>
-                <span>-</span>
-                <strong>2</strong>
-              </div>
-
-              <div className="team">
-                <div className="team-logo opponent">X</div>
-                <span>Victory United</span>
-              </div>
-            </div>
-
-            <div className="match-info">
-              <span>Final</span>
-              <span>90+3'</span>
-            </div>
-          </div>
-
-          <div className="ranking-card">
-            <div className="ranking-title">
-              <span>🏆</span>
-              <strong>Reytinq</strong>
-            </div>
-
-            <div className="ranking-row active">
-              <span>01</span>
-              <strong>Match FC</strong>
-              <b>1542</b>
-            </div>
-
-            <div className="ranking-row">
-              <span>02</span>
-              <strong>United</strong>
-              <b>1487</b>
-            </div>
-
-            <div className="ranking-row">
-              <span>03</span>
-              <strong>Legends</strong>
-              <b>1431</b>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURES */}
-      <section className="features">
-        <div className="section-heading">
-          <span className="eyebrow">MATCHX PLATFORM</span>
-          <h2>
-            Futbol üçün lazım olan
-            <br />
-            <span>hər şey bir yerdə.</span>
-          </h2>
-        </div>
-
-        <div className="feature-grid">
-          <article className="feature-card large">
-            <div className="feature-icon">⚽</div>
-            <h3>Komandanı idarə et</h3>
-            <p>
-              Komanda üzvlərini əlavə et, heyəti idarə et və komandanın
-              bütün oyun tarixçəsini bir yerdən izləyin.
-            </p>
-            <div className="feature-number">01</div>
-          </article>
-
-          <article className="feature-card">
-            <div className="feature-icon">🏆</div>
-            <h3>Turnirlər</h3>
-            <p>
-              Açıq turnirləri kəşf et və komandanla yarışa qoşul.
-            </p>
-            <div className="feature-number">02</div>
-          </article>
-
-          <article className="feature-card">
-            <div className="feature-icon">📊</div>
-            <h3>Statistika</h3>
-            <p>
-              Oyun nəticələri, komanda statistikaları və reytinq
-              avtomatik hesablanır.
-            </p>
-            <div className="feature-number">03</div>
-          </article>
-
-          <article className="feature-card">
-            <div className="feature-icon">⚡</div>
-            <h3>Real-time nəticələr</h3>
-            <p>
-              Qarşılaşmaların nəticələrini və dəyişiklikləri anında
-              izləyin.
-            </p>
-            <div className="feature-number">04</div>
-          </article>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="how-it-works">
-        <div className="section-heading center">
-          <span className="eyebrow">3 ADDIMDA</span>
-          <h2>
-            Oyuna başlamaq
-            <br />
-            <span>çox asandır.</span>
-          </h2>
-        </div>
-
-        <div className="steps">
-          <div className="step">
-            <div className="step-number">01</div>
-            <h3>Hesabını yarat</h3>
-            <p>
-              Bir neçə saniyəyə MatchX hesabını yarat və profilini hazırla.
-            </p>
-          </div>
-
-          <div className="step-line" />
-
-          <div className="step">
-            <div className="step-number">02</div>
-            <h3>Komandanı qur</h3>
-            <p>
-              Komanda yarat, oyunçularını əlavə et və öz heyətini formalaşdır.
-            </p>
-          </div>
-
-          <div className="step-line" />
-
-          <div className="step">
-            <div className="step-number">03</div>
-            <h3>Oyuna başla</h3>
-            <p>
-              Turnirə qoşul, oyunlarını keçir və reytinqdə yüksəl.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="cta">
-        <div className="cta-glow" />
-
-        <span className="eyebrow">SƏNİN NÖVBƏNDİR</span>
-
-        <h2>
-          Komandanı meydançaya
-          <br />
-          <span>çıxarmağa hazırsan?</span>
-        </h2>
-
-        <p>
-          MatchX-də öz komandanı yarat və futbol macərana bu gün başla.
-        </p>
-
-        <a className="btn btn-primary" href="https://app.matchx.az">
-          İndi başla
-          <span>→</span>
-        </a>
-      </section>
-    </main>
+        <dl className="mx-tournament-meta">
+          <div><dt>İştirak haqqı</dt><dd>{formatMoney(tournament.entryFee)}</dd></div>
+          <div><dt>Mükafat fondu</dt><dd>{formatMoney(tournament.prizePool)}</dd></div>
+        </dl>
+      </div>
+    </article>
   );
+}
+
+function TournamentSkeleton() {
+  return <article className="mx-tournament-card mx-skeleton" aria-hidden="true"><div className="mx-skeleton-visual" /><div className="mx-skeleton-lines"><span /><span /><span /></div></article>;
+}
+
+function Advertisement({ ad }) {
+  const [failed, setFailed] = useState(false);
+  const image = getImage(ad);
+  const href = ad?.redirectUrl || ad?.targetUrl || ad?.link || ad?.websiteUrl;
+  if (!image || failed) return null;
+  const content = <img src={image} alt={ad?.title || "Sponsorlu reklam"} onError={() => setFailed(true)} />;
+  return <aside className="mx-ad" aria-label="Sponsorlu reklam"><span>Reklam</span>{href ? <a href={href} target="_blank" rel="sponsored noopener noreferrer">{content}</a> : content}</aside>;
+}
+
+export default function Home() {
+  const [tournamentState, setTournamentState] = useState({ loading: true, items: [], error: false });
+  const [ad, setAd] = useState(null);
+  const [email, setEmail] = useState("");
+  const [subscription, setSubscription] = useState({ status: "idle", message: "" });
+
+  useEffect(() => {
+    let active = true;
+    getTournaments().then((result) => {
+      if (!active) return;
+      const items = Array.isArray(result?.data?.data) ? result.data.data : Array.isArray(result?.data) ? result.data : [];
+      setTournamentState({ loading: false, items, error: !result?.success && !items.length });
+    });
+    getNextAd().then((result) => { if (active && result?.success !== false) setAd(result?.data?.data || result?.data || null); });
+    return () => { active = false; };
+  }, []);
+
+  async function handleSubscribe(event) {
+    event.preventDefault();
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setSubscription({ status: "error", message: "Düzgün e-poçt ünvanı daxil edin." });
+      return;
+    }
+    setSubscription({ status: "loading", message: "" });
+    const result = await subscribeToNewsletter(email.trim());
+    if (result?.success) {
+      setSubscription({ status: "success", message: result.message || "Abunəliyiniz qeydə alındı." });
+      setEmail("");
+    } else setSubscription({ status: "error", message: result?.message || result?.errorMessage || "Abunəliyi tamamlamaq mümkün olmadı. Yenidən cəhd edin." });
+  }
+
+  return <div className="mx-home">
+    <section className="mx-hero" aria-labelledby="home-title">
+      <div className="mx-shell mx-hero-grid">
+        <div>
+          <p className="mx-kicker"><span /> Futbol platforması</p>
+          <h1 id="home-title">Futbolun rəqəmsal meydanı.</h1>
+          <p className="mx-lead">MatchX komandaları, turnirləri, oyunları və futbol icmasını eyni platformada birləşdirir.</p>
+          <div className="mx-actions"><a className="mx-button mx-button-primary" href={`${appUrl}/tournaments`}>Turnirlərə bax <span aria-hidden="true">→</span></a><a className="mx-button mx-button-secondary" href={appUrl}>MatchX-ə qoşul</a></div>
+        </div>
+        <div className="mx-pitch" aria-hidden="true"><div className="mx-pitch-circle" /><div className="mx-pitch-line" /><div className="mx-pitch-label">MATCHDAY <strong>Platformada bütün oyun</strong></div></div>
+      </div>
+    </section>
+
+    <section className="mx-section mx-shell" aria-labelledby="tournaments-title">
+      <div className="mx-section-heading"><div><p className="mx-kicker">Turnirlər</p><h2 id="tournaments-title">Aktiv turnirlər</h2></div><a className="mx-text-link" href={`${appUrl}/tournaments`}>Hamısına bax <span aria-hidden="true">→</span></a></div>
+      {tournamentState.loading ? <div className="mx-tournaments-grid" aria-label="Turnirlər yüklənir"><TournamentSkeleton /><TournamentSkeleton /><TournamentSkeleton /></div> : tournamentState.items.length ? <div className="mx-tournaments-grid">{tournamentState.items.map((tournament, index) => <TournamentCard key={tournament.id || tournament.seoUrl || index} tournament={tournament} />)}</div> : <div className="mx-empty"><strong>{tournamentState.error ? "Turnirləri yükləmək mümkün olmadı." : "Hazırda aktiv turnir yoxdur."}</strong><p>{tournamentState.error ? "Bir qədər sonra yenidən cəhd edin." : "Yeni turnirlər elan olunduqda burada görünəcək."}</p></div>}
+    </section>
+
+    <div className="mx-shell"><Advertisement ad={ad} /></div>
+
+    <section className="mx-newsletter"><div className="mx-shell mx-newsletter-inner"><div><p className="mx-kicker">MatchX bülleteni</p><h2>MatchX-dən xəbərləri qaçırma.</h2><p>Yeni turnirlər, oyun yenilikləri və futbol icmasından vacib xəbərlər birbaşa e-poçtuna gəlsin.</p></div><form className="mx-subscribe" onSubmit={handleSubscribe} noValidate><label className="sr-only" htmlFor="newsletter-email">E-poçt ünvanı</label><div><input id="newsletter-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="E-poçt ünvanın" autoComplete="email" aria-describedby="subscription-feedback" disabled={subscription.status === "loading"} /><button className="mx-button mx-button-primary" type="submit" disabled={subscription.status === "loading"}>{subscription.status === "loading" ? "Göndərilir…" : "Abunə ol"}</button></div><p id="subscription-feedback" className={`mx-form-message ${subscription.status}`} aria-live="polite">{subscription.message}</p></form></div></section>
+  </div>;
 }
