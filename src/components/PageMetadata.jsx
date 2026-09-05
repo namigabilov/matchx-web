@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { legalDocumentRegistry } from "../data/legalDocuments";
+import { SITE_ORIGIN, isPublicIndexablePath } from "../seo/siteRoutes";
 
 const defaultMeta = {
   title: "Futbolun rəqəmsal meydanı",
@@ -9,6 +10,10 @@ const defaultMeta = {
 
 const routeMeta = {
   "/": defaultMeta,
+  "/tournaments": {
+    title: "Bütün turnirlər",
+    description: "MatchX-də keçirilən və elan olunan bütün futbol turnirləri.",
+  },
   "/forgot-pass": {
     title: "Şifrə bərpası",
     description: "MatchX hesabınız üçün şifrə bərpa keçidi alın.",
@@ -66,7 +71,7 @@ export default function PageMetadata() {
   useEffect(() => {
     const { title, description } = getMetadata(pathname);
     const fullTitle = title === "MatchX" ? title : `${title} | MatchX`;
-    const canonicalUrl = `${window.location.origin}${pathname}`;
+    const canonicalUrl = new URL(pathname, SITE_ORIGIN).href;
     const imageUrl = new URL("/logo.png", window.location.origin).href;
 
     document.title = fullTitle;
@@ -86,6 +91,12 @@ export default function PageMetadata() {
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
+
+    setMeta(
+      'meta[name="robots"]',
+      "name",
+      isPublicIndexablePath(pathname) ? "index, follow" : "noindex, nofollow",
+    );
   }, [pathname]);
 
   return null;

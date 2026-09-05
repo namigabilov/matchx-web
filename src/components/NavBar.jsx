@@ -37,6 +37,11 @@ export default function NavBar() {
             </NavLink>
           </li>
           <li>
+            <NavLink to="/tournaments" onClick={closeMenu} className={({ isActive }) => (isActive ? "active" : "")}>
+              Turnirlər
+            </NavLink>
+          </li>
+          <li>
             <NavLink
               to="/forgot-pass"
               onClick={closeMenu}

@@ -2,6 +2,8 @@ import { Routes, Route } from "react-router-dom";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import Tournaments from "./pages/Tournaments";
+import TournamentDetail from "./pages/TournamentDetail";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Legal from "./pages/Legal";
 import LegalPlaceholderPage from "./pages/LegalPlaceholderPage";
@@ -28,6 +30,8 @@ export default function App() {
       <main className="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/tournaments" element={<Tournaments />} />
+          <Route path="/tournaments/:tournamentId" element={<TournamentDetail />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="/legal/terms" element={<LegalPlaceholderPage document={userTermsDocument} />} />

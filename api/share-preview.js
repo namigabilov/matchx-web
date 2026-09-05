@@ -1,3 +1,5 @@
+import { SITE_ORIGIN, isPublicIndexablePath } from "../src/seo/siteRoutes.js";
+
 const DEFAULT_META = {
   title: "MatchX",
   description: "MatchX — komandalar, turnirlər və oyunlar üçün futbol platforması.",
@@ -74,11 +76,9 @@ function getMetadata(pathname) {
 export default function handler(request, response) {
   const pathname = `/${(request.query.path || "").replace(/^\/+/, "")}`;
   const { title, description } = getMetadata(pathname);
-  const protocol = request.headers["x-forwarded-proto"] || "https";
-  const host = request.headers["x-forwarded-host"] || request.headers.host;
-  const origin = `${protocol}://${host}`;
-  const pageUrl = `${origin}${pathname}`;
-  const imageUrl = `${origin}/logo.png`;
+  const pageUrl = new URL(pathname, SITE_ORIGIN).href;
+  const imageUrl = new URL("/logo.png", SITE_ORIGIN).href;
+  const robots = isPublicIndexablePath(pathname) ? "index, follow" : "noindex, nofollow";
   const safeTitle = escapeHtml(title);
   const safeDescription = escapeHtml(description);
 
@@ -94,6 +94,8 @@ export default function handler(request, response) {
 <meta property="og:description" content="${safeDescription}">
 <meta property="og:url" content="${escapeHtml(pageUrl)}">
 <meta property="og:image" content="${escapeHtml(imageUrl)}">
+<meta name="robots" content="${robots}">
+<link rel="canonical" href="${escapeHtml(pageUrl)}">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="${safeTitle}">
 <meta name="twitter:description" content="${safeDescription}">

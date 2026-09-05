@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getNextAd, getTournaments, subscribeToNewsletter } from "../api/client";
+import { getNextAd, getTournaments, searchUsers, subscribeToNewsletter } from "../api/client";
 
 const appUrl = "https://app.matchx.az";
 const imageFields = ["imageUrl", "image", "url", "path", "fileUrl"];
@@ -28,7 +28,7 @@ function TournamentCard({ tournament }) {
   const maxTeams = Number(tournament.maxTeamCount) || 0;
   const percentage = maxTeams ? Math.min(100, Math.round((registered / maxTeams) * 100)) : 0;
   const title = tournament.title || tournament.name || "Turnir";
-  const href = `/tournaments/${tournament.seoUrl}`;
+  const href = tournament.id ? `/tournaments/${encodeURIComponent(tournament.id)}` : "/tournaments";
 
   return (
     <article className="mx-tournament-card">
@@ -54,6 +54,19 @@ function TournamentCard({ tournament }) {
   );
 }
 
+function PlayerCard({ player, position }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const name = player.fullName || player.userName || "MatchX oyunçusu";
+  const initials = name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
+
+  return <article className="mx-player-card">
+    <span className="mx-player-position">{position}</span>
+    {player.image && !imageFailed ? <img className="mx-player-avatar" src={player.image} alt={`${name} profil şəkli`} onError={() => setImageFailed(true)} /> : <span className="mx-player-avatar mx-player-avatar-fallback" aria-label={`${name} profil şəkli yoxdur`}>{initials}</span>}
+    <div className="mx-player-info"><h3>{name}</h3><p>{player.userName ? `@${player.userName}` : "MatchX oyunçusu"}</p></div>
+    <div className="mx-player-goals"><strong>{Number(player.goalCount) || 0}</strong><span>qol</span></div>
+  </article>;
+}
+
 function TournamentSkeleton() {
   return <article className="mx-tournament-card mx-skeleton" aria-hidden="true"><div className="mx-skeleton-visual" /><div className="mx-skeleton-lines"><span /><span /><span /></div></article>;
 }
@@ -69,6 +82,7 @@ function Advertisement({ ad }) {
 
 export default function Home() {
   const [tournamentState, setTournamentState] = useState({ loading: true, items: [], error: false });
+  const [scorerState, setScorerState] = useState({ loading: true, items: [], error: false });
   const [ad, setAd] = useState(null);
   const [email, setEmail] = useState("");
   const [subscription, setSubscription] = useState({ status: "idle", message: "" });
@@ -79,6 +93,11 @@ export default function Home() {
       if (!active) return;
       const items = Array.isArray(result?.data?.data) ? result.data.data : Array.isArray(result?.data) ? result.data : [];
       setTournamentState({ loading: false, items, error: !result?.success && !items.length });
+    });
+    searchUsers({ sort: 1, hasTeam: true, page: 1 }).then((result) => {
+      if (!active) return;
+      const items = Array.isArray(result?.data?.data) ? result.data.data : [];
+      setScorerState({ loading: false, items, error: !result?.success && !items.length });
     });
     getNextAd().then((result) => { if (active && result?.success !== false) setAd(result?.data?.data || result?.data || null); });
     return () => { active = false; };
@@ -105,15 +124,20 @@ export default function Home() {
           <p className="mx-kicker"><span /> Futbol platforması</p>
           <h1 id="home-title">Futbolun rəqəmsal meydanı.</h1>
           <p className="mx-lead">MatchX komandaları, turnirləri, oyunları və futbol icmasını eyni platformada birləşdirir.</p>
-          <div className="mx-actions"><a className="mx-button mx-button-primary" href={`${appUrl}/tournaments`}>Turnirlərə bax <span aria-hidden="true">→</span></a><a className="mx-button mx-button-secondary" href={appUrl}>MatchX-ə qoşul</a></div>
+          <div className="mx-actions"><Link className="mx-button mx-button-primary" to="/tournaments">Turnirlərə bax <span aria-hidden="true">→</span></Link><a className="mx-button mx-button-secondary" href={appUrl}>MatchX-ə qoşul</a></div>
         </div>
         <div className="mx-pitch" aria-hidden="true"><div className="mx-pitch-circle" /><div className="mx-pitch-line" /><div className="mx-pitch-label">MATCHDAY <strong>Platformada bütün oyun</strong></div></div>
       </div>
     </section>
 
     <section className="mx-section mx-shell" aria-labelledby="tournaments-title">
-      <div className="mx-section-heading"><div><p className="mx-kicker">Turnirlər</p><h2 id="tournaments-title">Aktiv turnirlər</h2></div><a className="mx-text-link" href={`${appUrl}/tournaments`}>Hamısına bax <span aria-hidden="true">→</span></a></div>
-      {tournamentState.loading ? <div className="mx-tournaments-grid" aria-label="Turnirlər yüklənir"><TournamentSkeleton /><TournamentSkeleton /><TournamentSkeleton /></div> : tournamentState.items.length ? <div className="mx-tournaments-grid">{tournamentState.items.map((tournament, index) => <TournamentCard key={tournament.id || tournament.seoUrl || index} tournament={tournament} />)}</div> : <div className="mx-empty"><strong>{tournamentState.error ? "Turnirləri yükləmək mümkün olmadı." : "Hazırda aktiv turnir yoxdur."}</strong><p>{tournamentState.error ? "Bir qədər sonra yenidən cəhd edin." : "Yeni turnirlər elan olunduqda burada görünəcək."}</p></div>}
+      <div className="mx-section-heading"><div><p className="mx-kicker">Turnirlər</p><h2 id="tournaments-title">Aktiv turnirlər</h2></div><Link className="mx-text-link" to="/tournaments">Hamısına bax <span aria-hidden="true">→</span></Link></div>
+      {tournamentState.loading ? <div className="mx-tournaments-grid" aria-label="Turnirlər yüklənir"><TournamentSkeleton /><TournamentSkeleton /><TournamentSkeleton /></div> : tournamentState.items.length ? <div className="mx-tournaments-grid">{tournamentState.items.slice(0, 3).map((tournament, index) => <TournamentCard key={tournament.id || tournament.seoUrl || index} tournament={tournament} />)}</div> : <div className="mx-empty"><strong>{tournamentState.error ? "Turnirləri yükləmək mümkün olmadı." : "Hazırda aktiv turnir yoxdur."}</strong><p>{tournamentState.error ? "Bir qədər sonra yenidən cəhd edin." : "Yeni turnirlər elan olunduqda burada görünəcək."}</p></div>}
+    </section>
+
+    <section className="mx-section mx-shell mx-scorers" aria-labelledby="scorers-title">
+      <div className="mx-section-heading"><div><p className="mx-kicker">Bombardirlər</p><h2 id="scorers-title">Ən çox qol vuranlar</h2></div><span className="mx-ranking-note">Canlı sıralama</span></div>
+      {scorerState.loading ? <div className="mx-player-grid" aria-label="Bombardirlər yüklənir"><div className="mx-player-card mx-player-skeleton" /><div className="mx-player-card mx-player-skeleton" /><div className="mx-player-card mx-player-skeleton" /></div> : scorerState.items.length ? <div className="mx-player-grid">{scorerState.items.slice(0, 3).map((player, index) => <PlayerCard key={player.userName || `${player.fullName}-${index}`} player={player} position={index + 1} />)}</div> : <div className="mx-empty"><strong>{scorerState.error ? "Bombardir sıralamasını yükləmək mümkün olmadı." : "Hələ sıralama məlumatı yoxdur."}</strong></div>}
     </section>
 
     <div className="mx-shell"><Advertisement ad={ad} /></div>

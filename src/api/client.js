@@ -117,6 +117,30 @@ export function getTournaments() {
   return callApi("/nam/Tournaments/GetAll", { method: "GET" });
 }
 
+export function getTournamentById(tournamentId) {
+  return callApi("/nam/Tournaments/GetById", {
+    method: "GET",
+    query: { tournamentId },
+  });
+}
+
+// Oyunçu axtarışı və sıralaması. `sort: 1` bombardir, `sort: 2` son aktivlikdir.
+// Backend page dəyərini sıfırdan qəbul edir.
+export function searchUsers({
+  minGoal = 0,
+  maxGoal = 0,
+  minAge = 0,
+  maxAge = 0,
+  search = "",
+  sort = 1,
+  hasTeam = true,
+  page = 0,
+} = {}) {
+  return callApi("/nam/Search/UserSearchResult", {
+    body: { minGoal, maxGoal, minAge, maxAge, search, sort, hasTeam, page },
+  });
+}
+
 export function getNextAd(imageSize = adImageSize.size3x1) {
   return callApi("/nam/Ads/Next", {
     method: "GET",
