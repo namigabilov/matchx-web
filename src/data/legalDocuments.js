@@ -29,6 +29,33 @@ export const privacyPolicyDocument = {
   audienceLabel: "Everyone",
 };
 
+export const deleteAccountDocument = {
+  title: "Hesabın silinməsi",
+  heading: ["Hesabın", "silinməsi"],
+  type: "delete-account",
+  documentType: "Hesabın silinməsi",
+  audience: "user",
+  acceptance: { required: false },
+  version: "1.0",
+  effectiveDate: "1 sentyabr 2026",
+  lastUpdated: "1 sentyabr 2026",
+  description:
+    "MatchX hesabınızı və onunla əlaqəli şəxsi məlumatları necə silə biləcəyinizi, hansı məlumatların silindiyini, hansılarının saxlanıldığını və silinmənin nə qədər vaxt apardığını izah edən səhifə.",
+  sections: [
+    { id: "how", title: "Hesabı necə silmək olar" },
+    { id: "email", title: "E-poçt vasitəsilə sorğu" },
+    { id: "deleted", title: "Silinən məlumatlar" },
+    { id: "kept", title: "Saxlanılan məlumatlar" },
+    { id: "timeline", title: "Silinmə müddəti" },
+    { id: "contact", title: "Əlaqə" },
+  ],
+  contact: { email: "support@matchx.az" },
+  path: "/delete-account",
+  hubDescription:
+    "MatchX hesabınızın və şəxsi məlumatlarınızın silinməsini tətbiq daxilindən və ya e-poçt sorğusu ilə necə tələb edə biləcəyinizi addım-addım izah edir.",
+  audienceLabel: "Everyone",
+};
+
 const placeholderContent = "";
 
 function createPlaceholderDocument({
@@ -1438,6 +1465,7 @@ export const legalDocumentRegistry = [
   organizerAgreementDocument,
   advertisingTermsDocument,
   privacyPolicyDocument,
+  deleteAccountDocument,
   cookiePolicyDocument,
   tournamentRulesDocument,
   // These remain planned only; no routes are exposed until their content is ready.
