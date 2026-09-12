@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import LegalDocumentLayout, {
   LegalContact,
   LegalList,
@@ -157,11 +158,26 @@ export default function PrivacyPolicy() {
               </p>
 
               <p>
-                Hesabınızı sildikdə məlumatların silinməsi və ya
-                anonimləşdirilməsi üçün müvafiq texniki və təşkilati
-                tədbirlər görülə bilər. Lakin hüquqi, təhlükəsizlik və
-                texniki səbəblərə görə müəyyən məlumatların daha uzun
-                müddət saxlanılması tələb oluna bilər.
+                Hesabınızı sildiyiniz zaman hesaba giriş dərhal dayandırılır.
+                Ad, soyad, e-poçt ünvanı, telefon nömrəsi, profil şəkli, giriş
+                məlumatları, fərdi statistika və reytinq göstəriciləri daxil
+                olmaqla şəxsi məlumatlar aktiv sistemlərdən və ehtiyat
+                nüsxələrdən <strong>30 gün ərzində</strong> silinir.
+              </p>
+
+              <p>
+                Oyun nəticələri, hesablar və turnir cədvəlləri digər
+                komandalara və iştirakçılara da aid olduğu üçün silinmir, lakin
+                şəxsiyyətinizlə əlaqəsi kəsilərək anonimləşdirilmiş şəkildə
+                saxlanılır. Anonimləşdirilmiş qeydlər şəxsi məlumatlarınızı
+                ehtiva etmir.
+              </p>
+
+              <p>
+                Hesabın silinməsi qaydaları, addımlar və silinən məlumatların
+                tam siyahısı{" "}
+                <Link to="/delete-account">Hesabın silinməsi</Link> səhifəsində
+                verilib.
               </p>
             </LegalSection>
 
@@ -228,6 +244,29 @@ export default function PrivacyPolicy() {
               <p>
                 Hüquqlarınızdan istifadə etmək üçün aşağıdakı əlaqə
                 vasitəsindən bizimlə əlaqə saxlaya bilərsiniz.
+              </p>
+
+              <LegalSubsection>Hesabınızı necə silə bilərsiniz</LegalSubsection>
+
+              <p>
+                Hesabınızı MatchX mobil tətbiqində{" "}
+                <strong>Parametrlər → Hesab → Hesabı sil</strong> addımları ilə
+                özünüz silə bilərsiniz. Təsdiq üçün hesabınızın parolu tələb
+                olunur.
+              </p>
+
+              <p>
+                Tətbiqə daxil ola bilmirsinizsə, silinmə sorğusunu{" "}
+                <strong>support@matchx.az</strong> ünvanına “Hesabın silinməsi”
+                mövzusu ilə göndərə bilərsiniz.
+              </p>
+
+              <p>
+                Hansı məlumatların silindiyi, hansılarının anonimləşdirilmiş
+                şəkildə saxlanıldığı və silinmə müddəti haqqında ətraflı
+                məlumat üçün{" "}
+                <Link to="/delete-account">Hesabın silinməsi</Link> səhifəsinə
+                baxın.
               </p>
             </LegalSection>
 

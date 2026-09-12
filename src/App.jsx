@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import Tournaments from "./pages/Tournaments";
 import TournamentDetail from "./pages/TournamentDetail";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import DeleteAccount from "./pages/DeleteAccount";
 import Legal from "./pages/Legal";
 import LegalPlaceholderPage from "./pages/LegalPlaceholderPage";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/tournaments" element={<Tournaments />} />
           <Route path="/tournaments/:tournamentId" element={<TournamentDetail />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="/legal/terms" element={<LegalPlaceholderPage document={userTermsDocument} />} />
           <Route path="/legal/organizer-agreement" element={<LegalPlaceholderPage document={organizerAgreementDocument} />} />
