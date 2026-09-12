@@ -100,3 +100,5 @@ npm run build   # dist/ klasörüne statik dosyalar üretir
 
 `dist/` klasörünü herhangi bir statik hosting'e (Nginx, Vercel, Netlify,
 Cloudflare Pages...) yükleyebilirsin.
+
+namig abilov 
