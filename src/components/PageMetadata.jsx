@@ -5,41 +5,18 @@ import { SITE_ORIGIN, isPublicIndexablePath } from "../seo/siteRoutes";
 
 const defaultMeta = {
   title: "Futbolun rəqəmsal meydanı",
-  description: "MatchX — komandaları, turnirləri, oyunları və futbol icmasını birləşdirən rəqəmsal futbol platforması.",
+  description: "MatchX və SmartStat əməkdaşlığı: turnirlər və futbol icması SmartStat tətbiqində və smartstat.tech saytında.",
 };
 
 const routeMeta = {
   "/": defaultMeta,
-  "/tournaments": {
-    title: "Bütün turnirlər",
-    description: "MatchX-də keçirilən və elan olunan bütün futbol turnirləri.",
-  },
-  "/forgot-pass": {
-    title: "Şifrə bərpası",
-    description: "MatchX hesabınız üçün şifrə bərpa keçidi alın.",
-  },
-  "/reset": {
-    title: "Şifrəni yenilə",
-    description: "MatchX hesabınızın şifrəsini təhlükəsiz şəkildə yeniləyin.",
-  },
-  "/verify": {
-    title: "E-poçtu təsdiqlə",
-    description: "MatchX hesabınızın e-poçt ünvanını təsdiqləyin.",
-  },
   "/legal": {
     title: "Hüquqi məlumat",
-    description: "MatchX istifadə şərtləri, siyasətlər və turnir qaydaları.",
+    description: "MatchX və SmartStat əməkdaşlığı ilə bağlı hüquqi məlumat.",
   },
 };
 
 function getMetadata(pathname) {
-  if (pathname.startsWith("/tournament-agreement/")) {
-    return {
-      title: "Turnir sazişi",
-      description: "MatchX turnir iştirak sazişi və şərtləri.",
-    };
-  }
-
   const legalDocument = legalDocumentRegistry.find(({ path }) => path === pathname);
   if (legalDocument) {
     return {
@@ -70,7 +47,7 @@ export default function PageMetadata() {
 
   useEffect(() => {
     const { title, description } = getMetadata(pathname);
-    const fullTitle = title === "MatchX" ? title : `${title} | MatchX`;
+    const fullTitle = title === "MatchX" ? title : `${title} | MatchX × SmartStat`;
     const canonicalUrl = new URL(pathname, SITE_ORIGIN).href;
     const imageUrl = new URL("/logo.png", window.location.origin).href;
 

@@ -1461,12 +1461,12 @@ export const tournamentRulesDocument = createPlaceholderDocument({
 });
 
 export const legalDocumentRegistry = [
-  userTermsDocument,
-  organizerAgreementDocument,
-  advertisingTermsDocument,
   privacyPolicyDocument,
+<<<<<<< HEAD
   deleteAccountDocument,
   cookiePolicyDocument,
+=======
+>>>>>>> 4d3c76c (finish)
   tournamentRulesDocument,
   // These remain planned only; no routes are exposed until their content is ready.
   { title: "Ödəniş siyasəti", type: "payment-policy", audience: "user" },

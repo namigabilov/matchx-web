@@ -1,47 +1,19 @@
 import { SITE_ORIGIN, isPublicIndexablePath } from "../src/seo/siteRoutes.js";
 
 const DEFAULT_META = {
-  title: "MatchX",
-  description: "MatchX — komandalar, turnirlər və oyunlar üçün futbol platforması.",
+  title: "MatchX × SmartStat",
+  description: "MatchX turnirləri və futbol icması SmartStat tətbiqində və smartstat.tech saytında.",
 };
 
 const ROUTES = {
   "/": DEFAULT_META,
-  "/forgot-pass": {
-    title: "Şifrə bərpası | MatchX",
-    description: "MatchX hesabınız üçün şifrə bərpa keçidi alın.",
-  },
-  "/reset": {
-    title: "Şifrəni yenilə | MatchX",
-    description: "MatchX hesabınızın şifrəsini təhlükəsiz şəkildə yeniləyin.",
-  },
-  "/verify": {
-    title: "E-poçtu təsdiqlə | MatchX",
-    description: "MatchX hesabınızın e-poçt ünvanını təsdiqləyin.",
-  },
   "/privacy-policy": {
     title: "Məxfilik siyasəti | MatchX",
-    description: "MatchX-də şəxsi məlumatların necə toplandığı, istifadə edildiyi və qorunduğu haqqında məlumat.",
+    description: "MatchX və SmartStat əməkdaşlığı çərçivəsində məxfilik siyasəti.",
   },
   "/legal": {
     title: "Hüquqi məlumat | MatchX",
-    description: "MatchX istifadə şərtləri, siyasətlər və turnir qaydaları.",
-  },
-  "/legal/terms": {
-    title: "İstifadə şərtləri | MatchX",
-    description: "MatchX platformasından istifadə qaydaları və istifadəçi öhdəlikləri.",
-  },
-  "/legal/organizer-agreement": {
-    title: "Təşkilatçı razılaşması | MatchX",
-    description: "MatchX-də turnir yaratmaq və idarə etmək üçün təşkilatçı razılaşması.",
-  },
-  "/legal/advertising-terms": {
-    title: "Reklam şərtləri | MatchX",
-    description: "MatchX reklam xidmətlərindən istifadə şərtləri.",
-  },
-  "/legal/cookie-policy": {
-    title: "Cookie siyasəti | MatchX",
-    description: "MatchX cookie və oxşar texnologiyalardan istifadə qaydaları.",
+    description: "MatchX və SmartStat əməkdaşlığı ilə bağlı hüquqi məlumat.",
   },
   "/legal/tournament-rules": {
     title: "Turnir qaydaları | MatchX",
@@ -60,13 +32,6 @@ function escapeHtml(value) {
 }
 
 function getMetadata(pathname) {
-  if (pathname.startsWith("/tournament-agreement/")) {
-    return {
-      title: "Turnir sazişi | MatchX",
-      description: "MatchX turnir iştirak sazişi və şərtləri.",
-    };
-  }
-
   return ROUTES[pathname] || {
     title: "Səhifə tapılmadı | MatchX",
     description: "Axtardığınız MatchX səhifəsi mövcud deyil.",
@@ -89,7 +54,7 @@ export default function handler(request, response) {
 <title>${safeTitle}</title>
 <meta name="description" content="${safeDescription}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MatchX">
+<meta property="og:site_name" content="MatchX × SmartStat">
 <meta property="og:title" content="${safeTitle}">
 <meta property="og:description" content="${safeDescription}">
 <meta property="og:url" content="${escapeHtml(pageUrl)}">

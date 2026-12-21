@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import logoUrl from "../media/Logo.png";
-import { legalDocumentRegistry } from "../data/legalDocuments";
+const SMARTSTAT_URL = "https://smartstat.tech";
 
 export default function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,7 +16,7 @@ export default function NavBar() {
       <div className="nav-inner">
         <NavLink to="/" className="wordmark" onClick={closeMenu}>
           <img src={logoUrl} alt="MatchX" />
-          <span>MatchX</span>
+          <span>MatchX <small>× SmartStat</small></span>
         </NavLink>
         <button
           className="nav-toggle"
@@ -36,20 +36,7 @@ export default function NavBar() {
               Ana səhifə
             </NavLink>
           </li>
-          <li>
-            <NavLink to="/tournaments" onClick={closeMenu} className={({ isActive }) => (isActive ? "active" : "")}>
-              Turnirlər
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/forgot-pass"
-              onClick={closeMenu}
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              Şifrəni unutdum
-            </NavLink>
-          </li>
+          <li><a href={SMARTSTAT_URL} target="_blank" rel="noopener noreferrer">SmartStat-a keç</a></li>
           <li className="nav-legal">
             <button
               className="nav-legal-toggle"
@@ -68,19 +55,8 @@ export default function NavBar() {
                     Hüquqi sənədlər
                   </NavLink>
                 </li>
-                {legalDocumentRegistry
-                  .filter((document) => document.path)
-                  .map((document) => (
-                    <li key={document.type}>
-                      <NavLink
-                        to={document.path}
-                        onClick={closeMenu}
-                        className={({ isActive }) => (isActive ? "active" : "")}
-                      >
-                        {document.title}
-                      </NavLink>
-                    </li>
-                  ))}
+                <li><NavLink to="/privacy-policy" onClick={closeMenu}>Məxfilik siyasəti</NavLink></li>
+                <li><NavLink to="/legal/tournament-rules" onClick={closeMenu}>Turnir qaydaları</NavLink></li>
               </ul>
             )}
           </li>

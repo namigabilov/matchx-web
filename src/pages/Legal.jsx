@@ -8,8 +8,8 @@ export default function Legal() {
   return (
     <main className="legal-page legal-hub-page">
       <LegalDocumentSeo
-        title="MatchX Legal"
-        description="MatchX legal documents, policies and tournament rules."
+        title="MatchX və SmartStat hüquqi məlumatı"
+        description="MatchX və SmartStat əməkdaşlığı ilə bağlı hüquqi məlumatlar."
       />
       <div className="legal-container">
         <header className="legal-hero legal-hub-hero">
@@ -19,8 +19,7 @@ export default function Legal() {
           </div>
           <h1>MatchX <span>Legal</span></h1>
           <p>
-            MatchX ilə müxtəlif istifadə və əməkdaşlıq münasibətlərinə aid
-            hüquqi sənədləri burada tapa bilərsiniz.
+            MatchX və SmartStat əməkdaşlığı ilə bağlı tətbiq olunan hüquqi sənədləri burada tapa bilərsiniz.
           </p>
         </header>
 
